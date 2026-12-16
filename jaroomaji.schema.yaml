@@ -861,6 +861,9 @@ key_binder:
   import_preset: default
   bindings:
     - { when: has_menu, accept: minus, send: minus }  # 「ー」入力用
+    - { when: paging, accept: minus, send: Page_Up }  # 翻页状态下用 - 向上翻页（未翻页时仍可输入「ー」）
+    - { when: has_menu, accept: Right, send: Down }  # 右方向键向后移动候选／翻页
+    - { when: has_menu, accept: Left, send: Up }  # 左方向键向前移动候选／翻页
     - { when: has_menu, accept: Return, send: Shift+Return }  # Enterで変換しないで直接確定
     - { when: has_menu, accept: Shift+Return, send: Return }  # Shift + Enterで英字確定
 
