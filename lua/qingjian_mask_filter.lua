@@ -1,4 +1,4 @@
--- 青简输入法丛 · 极速实时遮罩过滤器（基于原生 mmap ReverseDb，零 Lua 大表 GC 开销）
+-- 青简输入法 · 极速实时遮罩过滤器（基于原生 mmap ReverseDb，零 Lua 大表 GC 开销）
 -- 1. 字集三档循环 (Ctrl+H / F4)：
 --    - qj_cs_core  (常用，默认)：虎码/蓝三同款 core2022 9,762 字（完整含通规 8,105；和鸣繁额外含 1,110 核心繁 = 10,872 字）
 --    - qj_cs_basic (基本区)：CJK 基本区 U+4E00..U+9FFF + core2022（约 21,500 字，含全 GBK 与基本区古籍繁简）
@@ -6,6 +6,7 @@
 -- 2. dz_ci (字词混输 / 纯单字)：合入本滤镜一次遍历完成，省去重复 Lua 协程开销
 -- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
 -- 4. qj_cjbcq / qj_cjrf / qj_full_keep：出简不出全 / 出简让全 / 简全共存
+-- 5. 空码提示：纯编码输入无候选时在编码旁提示〔空码〕（不生成假候选，不触发误顶屏/误上屏）
 local M = {}
 
 local META_DB = nil
@@ -74,11 +75,13 @@ function M.func(input, env)
   local no_full      = ctx:get_option("qj_cjbcq") or (not full_keep and not yield_full)
 
   local deferred = nil
+  local yielded = 0
 
   for cand in input:iter() do
     local genuine = cand:get_genuine()
     local gtype = genuine.type
     if gtype ~= "table" and gtype ~= "user_table" then
+      yielded = yielded + 1
       yield(cand)
       goto continue
     end
@@ -87,6 +90,7 @@ function M.func(input, env)
     if not all_alpha then
       local seg_code = code:sub(cand.start + 1, cand._end)
       if not seg_code:match("^[a-z]+$") then
+        yielded = yielded + 1
         yield(cand)
         goto continue
       end
@@ -122,6 +126,7 @@ function M.func(input, env)
           end
         end
       end
+      yielded = yielded + 1
       yield(cand)
       goto continue
     end
@@ -158,13 +163,27 @@ function M.func(input, env)
       goto continue
     end
 
+    yielded = yielded + 1
     yield(cand)
     ::continue::
   end
 
   if deferred then
     for i = 1, #deferred do
+      yielded = yielded + 1
       yield(deferred[i])
+    end
+  end
+
+  -- 3. 纯编码空码提示：无候选时在行内编码旁显示〔空码〕，有候选时立即清除
+  if all_alpha then
+    local seg = ctx.composition:back()
+    if seg and seg:has_tag("abc") and not seg:has_tag("reverse_lookup") then
+      if yielded == 0 then
+        seg.prompt = "〔空码〕"
+      elseif seg.prompt == "〔空码〕" then
+        seg.prompt = ""
+      end
     end
   end
 end
