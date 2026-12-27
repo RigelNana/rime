@@ -3,6 +3,7 @@ patch:
     - {schema: flypy}
     - {schema: tiger}
     - {schema: lansanguanfang}
+    - {schema: qingjian}
     # 日语方案：https://github.com/lazyfoxchan/rime-jaroomaji
     - {schema: jaroomaji}
 

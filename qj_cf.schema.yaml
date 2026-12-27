@@ -1,0 +1,8 @@
+# Rime schema (青简拆表 · 伪方案 · 勿直接选用)
+# encoding: utf-8
+schema:
+  schema_id: qj_cf
+  name: "青简拆表·勿用"
+translator:
+  dictionary: qj_cf
+  enable_user_dict: false

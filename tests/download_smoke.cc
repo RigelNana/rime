@@ -72,11 +72,15 @@ int main(int argc, char** argv) {
     };
     RimeSchemaList schemas{};
     if (!api->get_schema_list(&schemas)) throw std::runtime_error("Cannot list schemas");
-    bool single_tiger = schemas.size == 4;
-    for (size_t i = 0; i < schemas.size; ++i)
-      single_tiger &= std::string(schemas.list[i].schema_id) != "tigress";
+    bool expected_schemas = schemas.size == 5;
+    for (size_t i = 0; i < schemas.size; ++i) {
+      std::string id(schemas.list[i].schema_id);
+      expected_schemas &= (id != "tigress" && id != "qj_mingyu" && id != "qj_heming" &&
+                           id != "qj_meta" && id != "qj_cf");
+    }
     api->free_schema_list(&schemas);
-    if (!single_tiger) throw std::runtime_error("Expected four schemes with one visible Tiger");
+    if (!expected_schemas)
+      throw std::runtime_error("Expected five visible schemas without internal dependencies");
 
     select("flypy");
     if (api->get_option(session, "flypy_big")) throw std::runtime_error("Flypy should default to standard dict");
@@ -177,9 +181,39 @@ int main(int argc, char** argv) {
     check("eiiu{space}", "慈");
     check("yjjw{space}", "身正不怕影子斜");
     check("yjjw{Control+Shift+D}{space}", "个");
+    select("qingjian");
+    if (api->get_option(session, "dz_ci")) throw std::runtime_error("Qingjian should default to mixed");
+    if (api->get_option(session, "qj_heming")) throw std::runtime_error("Qingjian should default to Mingyu");
+    if (api->get_option(session, "qj_jianci")) throw std::runtime_error("Qingjian should default to jianci off");
+    check("i", "你");
+    check("ie", "体");
+    check("iw", "但");
+    check("gsgs", "宝宝");
+    check("gsgs{BackSpace}", "");
+    check("qrj", "");
+    api->set_option(session, "qj_jianci", true);
+    check("qrj", "在一个");
+    api->set_option(session, "qj_jianci", false);
+    api->set_option(session, "dz_ci", true);
+    check("gsgs", "");
+    api->set_option(session, "dz_ci", false);
+    check("drch", "");
+    api->set_option(session, "extended_char", false);
+    check("drch", "㐀");
+    api->set_option(session, "extended_char", true);
+    api->set_option(session, "chaifen", true);
+    check("va", "清", "〔氵青 · vasq · 简va〕");
+    api->set_option(session, "chaifen", false);
+    check("`che", "車", "cch");
+    api->set_option(session, "qj_heming", true);
+    check("qch", "車");
+    check("`che", "車", "qch");
+    api->set_option(session, "qj_heming", false);
+    check("=1+1", "1+1=2");
+    check("'hello", "hellos");
     select("jaroomaji");
     check("nihon", "日本");
-    std::cout << "PASS: four schemas, Tiger/Lansan switcher and character modes, phrase order, Flypy charset, reverse lookup and Unicode comments\n";
+    std::cout << "PASS: five schemas, Qingjian/Tiger/Lansan switcher and character modes, phrase order, Flypy charset, reverse lookup and Unicode comments\n";
   } catch (const std::exception& error) {
     std::cerr << error.what() << '\n';
     result = 1;

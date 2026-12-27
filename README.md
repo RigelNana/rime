@@ -13,9 +13,10 @@
 | **小鹤音形** | `flypy` | 四码定长、分号快符、可切四码大词库（雾凇 + 萌娘百科）、`&` 组字码打遍扩 J |
 | **虎码官方** | `tiger` | 默认纯单字，支持一键切字词混输，覆盖基本区至扩展 I（9.9 万字） |
 | **蓝三官方** | `lansanguanfang` | 蓝宝石官方字表 + 万象词频混输，基本区满覆盖，支持 8.2 万字拆分提示 |
+| **青简输入法丛** | `qingjian` | 612 提纯大字根音托四码定长，内置鸣玉简 / 和鸣繁双璧、10.2 万全集拆显与 20 万双优词 |
 | **日本語ローマ字** | `jaroomaji` | 基于 [lazyfoxchan/rime-jaroomaji](https://github.com/lazyfoxchan/rime-jaroomaji) 的日语罗马字方案 |
 
-> 方案顺序与按键习惯在 [default.custom.yaml](default.custom.yaml) 中配置。`flypy_big`、`flypy_ext`、`flypy_yehe`、`tigress`、`PY_c`、`core2022`、`easy_english`、`stroke` 等为内部依赖，不单独出现在方案选单中。
+> 方案顺序与按键习惯在 [default.custom.yaml](default.custom.yaml) 中配置。`flypy_big`、`flypy_ext`、`flypy_yehe`、`tigress`、`qj_mingyu`、`qj_heming`、`qj_meta`、`qj_cf`、`PY_c`、`core2022`、`easy_english`、`stroke` 等为内部依赖，不单独出现在方案选单中。
 
 ---
 
@@ -26,7 +27,7 @@
 1. 下载最新源码压缩包：[main.zip](https://github.com/RigelNana/rime/archive/refs/heads/main.zip)
 2. 在元书「输入方案」右上角选择 **导入方案**（或使用「下载方案」填入上述链接）。
 3. 进入「方案目录切换」，选中解压后包含 `default.custom.yaml` 的目录（通常为 `rime-main`），点击 **重新部署**。
-4. 简单验证：小鹤输入 `ni` 出「你」，虎码输入 `n` 出「在」，蓝三输入 `n` 出「你」。
+4. 简单验证：小鹤输入 `ni` 出「你」，虎码输入 `n` 出「在」，蓝三输入 `n` 出「你」，青简输入 `i` 出「你」。
 
 > 建议每次更新时导入到新目录再切换，避免旧编译缓存残留。详细导入步骤可参考[元书官方文档](https://ihsiao.com/apps/hamster/v3/docs/guides/schema/)。
 
@@ -77,6 +78,13 @@ bash scripts/deploy.sh --reload
   * **虎码**默认纯单字，切混输后自动切换至词库权重；
   * **蓝三**默认字词混输（融合万象词频、保护 GB2312 最简码前三选、表外字后置），切纯单字时自动恢复官方原字序。
 * **蓝三拆分提示（`Ctrl+J` 或 Switcher）**：默认隐藏，开启后单字候选显示「字根 · 全码」（如 `摺〔扌习习白 · shhd〕`），已覆盖 **82,403 字**（含全部 GB2312 及基本区增补 90 字）。
+
+### 青简输入法丛（`qingjian`）
+
+* **鸣玉简 / 和鸣繁实时切换（`Ctrl+Shift+M` 或 Switcher）**：默认启用简体 **鸣玉简**（通规前 3500 零重码 + 20 万双优词）；切至 **和鸣繁** 后启用 15 组独立繁旁 + 核心繁 1,202 与 4 万繁词，简体键位 100% 同源。
+* **简全三态遮罩（`Ctrl+Shift+J` 或 Switcher）**：支持 **出简不出全**（默认）/ **出简让全** / **简全共存**，后两者敲简码字全码时自动提示 `〔简xx〕`。
+* **空三码高频简词（`Ctrl+Shift+C` 或 Switcher）**：默认关闭（纯四码顶功），开启后激活 6,000 条零冲突空三码位高频简词。
+* **全集拆显与拼音反查（`Ctrl+J` / `` ` ``）**：拆显与常用字/简码元数据均基于原生二进制 `ReverseDb`（`qj_meta` / `qj_cf`）懒加载，覆盖 **102,389 字**（如 `清〔氵青 · vasq · 简va〕`），切方案零卡顿；`` ` `` 拼音反查随当前成员自动切换鸣玉/和鸣编码。
 
 ---
 
