@@ -55,6 +55,9 @@ switches:
   - name: qj_jianci
     reset: 0
     states: [ 简词关, 简词开 ]
+  - options: [ qj_comp_empty, qj_comp_all, qj_comp_off ]
+    reset: 0
+    states: [ 空码补全, 全程提示, 提示关 ]
 
 engine:
   processors:
@@ -104,13 +107,12 @@ speller:
 translator:
   dictionary: qj_mingyu
   enable_charset_filter: false
-  enable_completion: false
+  enable_completion: true
   enable_sentence: false
   enable_user_dict: false
   enable_encoder: false
   encode_commit_history: false
-  comment_format:
-    - "xform/~/ /"
+  comment_format: []
 
 reverse_lookup:
   dictionary: PY_c

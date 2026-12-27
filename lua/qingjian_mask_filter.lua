@@ -6,8 +6,65 @@
 -- 2. dz_ci (字词混输 / 纯单字)：合入本滤镜一次遍历完成，省去重复 Lua 协程开销
 -- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
 -- 4. qj_cjbcq / qj_cjrf / qj_full_keep：出简不出全 / 出简让全 / 简全共存
--- 5. 空码提示：纯编码输入无候选时在编码旁提示〔空码〕（不生成假候选，不触发误顶屏/误上屏）
+-- 5. qj_comp_empty / qj_comp_all / qj_comp_off：空码补全（默认，空码时浮窗自动提示下一码候选）/ 全程提示 / 提示关
+-- 6. 真死码提示：当无精准候选且无后续可补全编码时，在行内编码旁提示〔空码〕（不生成假候选，不触发误上屏）
 local M = {}
+
+local COMP_BUF_LIMIT = 48
+
+-- 消解 librime TableTranslation 按字母分批 (约16条/批) 导致的后半字母高频词沉底问题：
+-- 仅当原始补全 > 15 条且检测到严格递增的字母分界点时做分块交错，小词组保持原生词频序。
+local function reorder_completions(buf, raw_seen)
+  local n = #buf
+  if raw_seen <= 15 or n <= 6 then
+    return buf
+  end
+  local ch = {}
+  for i = 1, n do
+    local s = (buf[i].comment or ""):match("~([a-z])")
+    ch[i] = s and s:byte(1) or 0
+  end
+  local pmax = {}
+  local cur_max = 0
+  for i = 1, n do
+    if ch[i] > cur_max then cur_max = ch[i] end
+    pmax[i] = cur_max
+  end
+  local smin = {}
+  local cur_min = 255
+  for i = n, 1, -1 do
+    local v = ch[i] > 0 and ch[i] or 255
+    if v < cur_min then cur_min = v end
+    smin[i] = cur_min
+  end
+  local splits = { 0 }
+  for i = 4, n - 3 do
+    if pmax[i] > 0 and smin[i + 1] < 255 and pmax[i] < smin[i + 1] then
+      splits[#splits + 1] = i
+    end
+  end
+  if #splits == 1 then
+    return buf
+  end
+  splits[#splits + 1] = n
+  local groups = {}
+  local max_len = 0
+  for g = 1, #splits - 1 do
+    local s, e = splits[g] + 1, splits[g + 1]
+    groups[g] = { s = s, e = e }
+    if (e - s + 1) > max_len then max_len = e - s + 1 end
+  end
+  local out = {}
+  for k = 0, max_len - 1 do
+    for g = 1, #groups do
+      local idx = groups[g].s + k
+      if idx <= groups[g].e then
+        out[#out + 1] = buf[idx]
+      end
+    end
+  end
+  return out
+end
 
 local META_DB = nil
 local function get_meta_db()
@@ -73,14 +130,43 @@ function M.func(input, env)
   local full_keep    = ctx:get_option("qj_full_keep")
   local yield_full   = ctx:get_option("qj_cjrf")
   local no_full      = ctx:get_option("qj_cjbcq") or (not full_keep and not yield_full)
+  local comp_off     = ctx:get_option("qj_comp_off")
+  local comp_all     = (not comp_off) and ctx:get_option("qj_comp_all")
+  local comp_empty   = (not comp_off) and (not comp_all)
 
   local deferred = nil
+  local deferred_flushed = false
+  local comp_buf = nil
+  local comp_raw_seen = 0
+  local comp_flushed = false
   local yielded = 0
+
+  local function flush_deferred()
+    if deferred and not deferred_flushed then
+      deferred_flushed = true
+      for i = 1, #deferred do
+        yielded = yielded + 1
+        yield(deferred[i])
+      end
+    end
+  end
+
+  local function flush_comp_buf()
+    if comp_buf and not comp_flushed then
+      comp_flushed = true
+      local ordered = reorder_completions(comp_buf, comp_raw_seen)
+      for i = 1, #ordered do
+        yielded = yielded + 1
+        yield(ordered[i])
+      end
+    end
+  end
 
   for cand in input:iter() do
     local genuine = cand:get_genuine()
     local gtype = genuine.type
-    if gtype ~= "table" and gtype ~= "user_table" then
+    local is_comp = (gtype == "completion")
+    if gtype ~= "table" and gtype ~= "user_table" and not is_comp then
       yielded = yielded + 1
       yield(cand)
       goto continue
@@ -96,6 +182,17 @@ function M.func(input, env)
       end
     end
 
+    local eff_len = seg_len
+    if is_comp then
+      flush_deferred()
+      if comp_off or (comp_empty and yielded > 0 and not comp_buf) then
+        break
+      end
+      comp_raw_seen = comp_raw_seen + 1
+      local suffix = (cand.comment or ""):match("~([a-z]+)") or ""
+      eff_len = seg_len + #suffix
+    end
+
     local text = cand.text
     local clen = utf8.len(text) or 1
 
@@ -104,7 +201,7 @@ function M.func(input, env)
       if single_only then
         goto continue
       end
-      if seg_len <= 3 and not allow_jianci then
+      if eff_len <= 3 and not allow_jianci then
         goto continue
       end
       if not cs_all and not heming then
@@ -126,8 +223,19 @@ function M.func(input, env)
           end
         end
       end
-      yielded = yielded + 1
-      yield(cand)
+      if is_comp then
+        if not comp_flushed then
+          if not comp_buf then comp_buf = {} end
+          comp_buf[#comp_buf + 1] = cand
+          if #comp_buf >= COMP_BUF_LIMIT then flush_comp_buf() end
+        else
+          yielded = yielded + 1
+          yield(cand)
+        end
+      else
+        yielded = yielded + 1
+        yield(cand)
+      end
       goto continue
     end
 
@@ -150,10 +258,10 @@ function M.func(input, env)
           goto continue
         end
       end
-      if not full_keep and scode and seg_len > #scode then
+      if not full_keep and scode and eff_len > #scode then
         if no_full then
           goto continue
-        elseif yield_full and seg_len >= 4 then
+        elseif yield_full and not is_comp and eff_len >= 4 then
           if not deferred then deferred = {} end
           deferred[#deferred + 1] = cand
           goto continue
@@ -163,19 +271,26 @@ function M.func(input, env)
       goto continue
     end
 
-    yielded = yielded + 1
-    yield(cand)
+    if is_comp then
+      if not comp_flushed then
+        if not comp_buf then comp_buf = {} end
+        comp_buf[#comp_buf + 1] = cand
+        if #comp_buf >= COMP_BUF_LIMIT then flush_comp_buf() end
+      else
+        yielded = yielded + 1
+        yield(cand)
+      end
+    else
+      yielded = yielded + 1
+      yield(cand)
+    end
     ::continue::
   end
 
-  if deferred then
-    for i = 1, #deferred do
-      yielded = yielded + 1
-      yield(deferred[i])
-    end
-  end
+  flush_deferred()
+  flush_comp_buf()
 
-  -- 3. 纯编码空码提示：无候选时在行内编码旁显示〔空码〕，有候选时立即清除
+  -- 3. 真死码行内提示：无精准候选且无下一码补全时提示〔空码〕，有候选时立即清除
   if all_alpha then
     local seg = ctx.composition:back()
     if seg and seg:has_tag("abc") and not seg:has_tag("reverse_lookup") then
