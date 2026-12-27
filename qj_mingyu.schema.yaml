@@ -19,9 +19,9 @@ switches:
   - name: ascii_mode
     reset: 0
     states: [ 中文, 西文 ]
-  - name: extended_char
-    reset: 1
-    states: [ 全字集, 常用字 ]
+  - options: [ qj_cs_basic, qj_cs_tygf, qj_cs_all ]
+    reset: 0
+    states: [ 基本区, 通规, 全字集 ]
   - name: dz_ci
     reset: 0
     states: [ 字词混输, 纯单字 ]
@@ -137,8 +137,6 @@ key_binder:
     - { when: composing, accept: "Control+u", toggle: charset_comment_filter }
     - { when: composing, accept: "Control+y", toggle: udpf_switch }
     - { when: composing, accept: "Control+j", toggle: chaifen }
-    - { when: composing, accept: "Control+h", toggle: extended_char }
-    - { when: composing, accept: "Control+Shift+H", toggle: extended_char }
     - { when: always, accept: "Control+Shift+D", toggle: dz_ci }
     - { when: composing, accept: "Control+Shift+C", toggle: qj_jianci }
     - { when: has_menu, accept: Right, send: Down }

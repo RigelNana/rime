@@ -1,5 +1,8 @@
 -- 青简输入法丛 · 极速实时遮罩过滤器（基于原生 mmap ReverseDb，零 Lua 大表 GC 开销）
--- 1. extended_char (全字集 / 常用字)：常用字模式下，鸣玉放行通规 8105，和鸣放行通规 8105 + 核心繁 1202；全字集放行 10.2 万全集
+-- 1. 字集三档循环 (Ctrl+H / F4)：
+--    - qj_cs_basic (基本区，默认)：CJK 基本区 U+4E00..U+9FFF + 通规 8105（约 21,265 字，含全 GBK 与常用繁简）
+--    - qj_cs_tygf  (通规)：鸣玉放行通规 8105，和鸣放行通规 8105 + 核心繁 1197
+--    - qj_cs_all   (全字集)：放行全部 102,389 字（直达 CJK 扩展全集）
 -- 2. dz_ci (字词混输 / 纯单字)：合入本滤镜一次遍历完成，省去重复 Lua 协程开销
 -- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
 -- 4. qj_cjbcq / qj_cjrf / qj_full_keep：出简不出全 / 出简让全 / 简全共存
@@ -19,6 +22,10 @@ local function is_heming(env, ctx)
   if sid == "qj_heming" then return true end
   if sid == "qj_mingyu" then return false end
   return ctx:get_option("qj_heming")
+end
+
+local function is_basic_cp(cp)
+  return cp >= 0x4E00 and cp <= 0x9FFF
 end
 
 -- 解析 qj_meta 值：flag(0/1/2) 与当前成员简码串（或 nil）
@@ -57,7 +64,9 @@ function M.func(input, env)
   local heming = is_heming(env, ctx)
   local meta_db = env.meta_db or get_meta_db()
 
-  local common_only  = ctx:get_option("extended_char")
+  local cs_all   = ctx:get_option("qj_cs_all")
+  local cs_tygf  = (not cs_all) and ctx:get_option("qj_cs_tygf")
+  local cs_basic = (not cs_all) and (not cs_tygf)
   local single_only  = ctx:get_option("dz_ci")
   local allow_jianci = ctx:get_option("qj_jianci")
   local full_keep    = ctx:get_option("qj_full_keep")
@@ -86,7 +95,7 @@ function M.func(input, env)
     local text = cand.text
     local clen = utf8.len(text) or 1
 
-    -- 1. 纯单字 / 空三码位简词优先 O(1) 拦截（避免无谓的逐字查表）
+    -- 1. 纯单字 / 空三码位简词优先 O(1) 拦截
     if clen >= 2 then
       if single_only then
         goto continue
@@ -94,11 +103,22 @@ function M.func(input, env)
       if seg_len <= 3 and not allow_jianci then
         goto continue
       end
-      if common_only and not heming and meta_db then
-        for _, cp in utf8.codes(text) do
-          local v = meta_db:lookup(utf8.char(cp))
-          if not v or v == "" or v:byte(1) ~= 49 then -- '1' == 通规 8105
-            goto continue
+      if not cs_all and not heming then
+        if cs_tygf and meta_db then
+          for _, cp in utf8.codes(text) do
+            local v = meta_db:lookup(utf8.char(cp))
+            if not v or v == "" or v:byte(1) ~= 49 then -- '1' == 通规 8105
+              goto continue
+            end
+          end
+        elseif cs_basic then
+          for _, cp in utf8.codes(text) do
+            if not is_basic_cp(cp) then
+              local v = meta_db and meta_db:lookup(utf8.char(cp))
+              if not v or v == "" or v:byte(1) ~= 49 then
+                goto continue
+              end
+            end
           end
         end
       end
@@ -106,10 +126,20 @@ function M.func(input, env)
       goto continue
     end
 
-    -- 2. 单字：一次 mmap 查表同时完成常用字集 + 简全遮罩判断
-    if meta_db and (common_only or not full_keep) then
+    -- 2. 单字：基本区快速码点判定 + 一次 mmap 查表完成通规/简全遮罩
+    local need_cs = not cs_all
+    local cp_basic = false
+    if cs_basic then
+      local cp = utf8.codepoint(text)
+      if cp and is_basic_cp(cp) then
+        cp_basic = true
+        need_cs = false
+      end
+    end
+
+    if meta_db and (need_cs or not full_keep) then
       local flag, scode = parse_meta(meta_db:lookup(text), heming)
-      if common_only then
+      if need_cs then
         local ok_char = (flag == 1) or (heming and flag == 2)
         if not ok_char then
           goto continue
@@ -124,6 +154,8 @@ function M.func(input, env)
           goto continue
         end
       end
+    elseif need_cs and not cp_basic then
+      goto continue
     end
 
     yield(cand)
