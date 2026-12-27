@@ -1,7 +1,7 @@
 -- 青简输入法丛 · 极速实时遮罩过滤器（基于原生 mmap ReverseDb，零 Lua 大表 GC 开销）
 -- 1. 字集三档循环 (Ctrl+H / F4)：
---    - qj_cs_basic (基本区，默认)：CJK 基本区 U+4E00..U+9FFF + 通规 8105（约 21,265 字，含全 GBK 与常用繁简）
---    - qj_cs_tygf  (通规)：鸣玉放行通规 8105，和鸣放行通规 8105 + 核心繁 1197
+--    - qj_cs_core  (常用，默认)：虎码/蓝三同款 core2022 9,762 字（完整含通规 8,105；和鸣繁额外含 1,110 核心繁 = 10,872 字）
+--    - qj_cs_basic (基本区)：CJK 基本区 U+4E00..U+9FFF + core2022（约 21,500 字，含全 GBK 与基本区古籍繁简）
 --    - qj_cs_all   (全字集)：放行全部 102,389 字（直达 CJK 扩展全集）
 -- 2. dz_ci (字词混输 / 纯单字)：合入本滤镜一次遍历完成，省去重复 Lua 协程开销
 -- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
@@ -65,8 +65,8 @@ function M.func(input, env)
   local meta_db = env.meta_db or get_meta_db()
 
   local cs_all   = ctx:get_option("qj_cs_all")
-  local cs_tygf  = (not cs_all) and ctx:get_option("qj_cs_tygf")
-  local cs_basic = (not cs_all) and (not cs_tygf)
+  local cs_basic = (not cs_all) and ctx:get_option("qj_cs_basic")
+  local cs_core  = (not cs_all) and (not cs_basic)
   local single_only  = ctx:get_option("dz_ci")
   local allow_jianci = ctx:get_option("qj_jianci")
   local full_keep    = ctx:get_option("qj_full_keep")
@@ -104,10 +104,10 @@ function M.func(input, env)
         goto continue
       end
       if not cs_all and not heming then
-        if cs_tygf and meta_db then
+        if cs_core and meta_db then
           for _, cp in utf8.codes(text) do
             local v = meta_db:lookup(utf8.char(cp))
-            if not v or v == "" or v:byte(1) ~= 49 then -- '1' == 通规 8105
+            if not v or v == "" or v:byte(1) ~= 49 then -- '1' == core2022 9762
               goto continue
             end
           end
@@ -126,7 +126,7 @@ function M.func(input, env)
       goto continue
     end
 
-    -- 2. 单字：基本区快速码点判定 + 一次 mmap 查表完成通规/简全遮罩
+    -- 2. 单字：基本区快速码点判定 + 一次 mmap 查表完成 core2022/简全遮罩
     local need_cs = not cs_all
     local cp_basic = false
     if cs_basic then

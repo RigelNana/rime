@@ -19,9 +19,9 @@ switches:
   - name: ascii_mode
     reset: 0
     states: [ 中文, 西文 ]
-  - options: [ qj_cs_basic, qj_cs_tygf, qj_cs_all ]
+  - options: [ qj_cs_core, qj_cs_basic, qj_cs_all ]
     reset: 0
-    states: [ 基本区, 通规, 全字集 ]
+    states: [ 常用, 基本区, 全字集 ]
   - name: dz_ci
     reset: 0
     states: [ 字词混输, 纯单字 ]

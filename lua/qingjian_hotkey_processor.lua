@@ -1,9 +1,9 @@
 -- 青简输入法丛 · 三态循环快捷键处理器（严格仅在 Ctrl 组合键 + composing 生效，普通按键零字符串分配）
--- 1. Ctrl+H / Ctrl+Shift+H：循环字集遮罩（基本区 -> 通规 -> 全字集）
+-- 1. Ctrl+H / Ctrl+Shift+H：循环字集遮罩（常用 core2022 -> 基本区 -> 全字集）
 -- 2. Ctrl+Shift+J：循环简全遮罩（出简不出全 -> 出简让全 -> 简全共存）
 local M = {}
 
-local CHARSET_GROUP = { "qj_cs_basic", "qj_cs_tygf", "qj_cs_all" }
+local CHARSET_GROUP = { "qj_cs_core", "qj_cs_basic", "qj_cs_all" }
 local SHORT_GROUP   = { "qj_cjbcq", "qj_cjrf", "qj_full_keep" }
 
 local function cycle_group(ctx, opts)
