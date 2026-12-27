@@ -18,10 +18,11 @@ schema:
     - easy_english
     - qj_mingyu
     - qj_heming
+    - qj_big
     - qj_meta
     - qj_cf
 
-# 前 11 项开关与蓝三官方 / 虎码官方完全同名、同序、同快捷键；末尾 4 项为青简专属。
+# 前 11 项开关与蓝三官方 / 虎码官方完全同名、同序、同快捷键；末尾 5 项为青简专属。
 switches:
   - name: ascii_mode
     reset: 0
@@ -59,6 +60,9 @@ switches:
   - name: qj_heming
     reset: 0
     states: [ 鸣玉简, 和鸣繁 ]
+  - name: qj_big
+    reset: 0
+    states: [ 标准词库, 大词库 ]
   - options: [ qj_cjbcq, qj_cjrf, qj_full_keep ]
     reset: 0
     states: [ 出简不出全, 出简让全, 简全共存 ]
@@ -151,6 +155,7 @@ key_binder:
     - { when: composing, accept: "Control+y", toggle: udpf_switch }
     - { when: composing, accept: "Control+j", toggle: chaifen }
     - { when: always, accept: "Control+Shift+D", toggle: dz_ci }
+    - { when: always, accept: "Control+Shift+B", toggle: qj_big }
     - { when: composing, accept: "Control+Shift+M", toggle: qj_heming }
     - { when: composing, accept: "Control+Shift+C", toggle: qj_jianci }
     - { when: has_menu, accept: Right, send: Down }

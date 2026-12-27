@@ -1,0 +1,14 @@
+# Rime schema (青简百万大词库扩展索引 · 伪方案 · 勿直接选用)
+# encoding: utf-8
+schema:
+  schema_id: qj_big
+  name: "青简大词库·勿用"
+translator:
+  dictionary: qj_big
+  enable_charset_filter: false
+  enable_completion: false
+  enable_sentence: false
+  enable_user_dict: false
+  enable_encoder: false
+  encode_commit_history: false
+  comment_format: []

@@ -16,7 +16,7 @@
 | **青简输入法** | `qingjian` | 612 提纯大字根音托四码定长，内置鸣玉简 / 和鸣繁双模式、10.2 万全集拆显与 20 万双优词 |
 | **日本語ローマ字** | `jaroomaji` | 基于 [lazyfoxchan/rime-jaroomaji](https://github.com/lazyfoxchan/rime-jaroomaji) 的日语罗马字方案 |
 
-> 方案顺序与按键习惯在 [default.custom.yaml](default.custom.yaml) 中配置。`flypy_big`、`flypy_ext`、`flypy_yehe`、`tigress`、`qj_mingyu`、`qj_heming`、`qj_meta`、`qj_cf`、`PY_c`、`core2022`、`easy_english`、`stroke` 等为内部依赖，不单独出现在方案选单中。
+> 方案顺序与按键习惯在 [default.custom.yaml](default.custom.yaml) 中配置。`flypy_big`、`flypy_ext`、`flypy_yehe`、`tigress`、`qj_mingyu`、`qj_heming`、`qj_big`、`qj_meta`、`qj_cf`、`PY_c`、`core2022`、`easy_english`、`stroke` 等为内部依赖，不单独出现在方案选单中。
 
 ---
 
@@ -82,6 +82,7 @@ bash scripts/deploy.sh --reload
 ### 青简输入法（`qingjian`）
 
 * **鸣玉简 / 和鸣繁实时切换（`Ctrl+Shift+M` 或 Switcher）**：默认启用简体 **鸣玉简**（通规前 3500 零重码 + 20 万双优词）；切至 **和鸣繁** 后启用 15 组独立繁旁 + 核心繁 1,202 与 4 万繁词，简体键位 100% 同源。
+* **大词库开关（`Ctrl+Shift+B` 或 Switcher）**：默认使用纯净 20 万 **标准词库**（零加载开销）；开启 **大词库** 后懒加载 `qj_big`，在保留标准库全部候选在前的前提下，追加 **88.4 万净增四码词**（雾凇 69.0 万 + 白霜 3.6 万 + 萌娘百科二次元 15.8 万，合共 **108.4 万词**），依然保持四码定长顶功与纯单字/字集遮罩联动。
 * **三档字集遮罩（`Ctrl+H` 或 Switcher）**：支持 **常用（Core2022，9,762 字）** / **基本区（CJK-U 20,992 字）** / **全字集（102,389 字）** 三档循环切换。
 * **简全三态遮罩（`Ctrl+Shift+J` 或 Switcher）**：支持 **出简不出全**（默认）/ **出简让全** / **简全共存**，后两者敲简码字全码时自动提示 `〔简xx〕`。
 * **空三码高频简词（`Ctrl+Shift+C` 或 Switcher）**：默认关闭（纯四码顶功），开启后激活 6,000 条零冲突空三码位高频简词。
