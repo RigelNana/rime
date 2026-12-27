@@ -118456,6 +118456,7 @@ use_preset_vocabulary: false
 打印	bnxr	5200
 我觉得	ekkz	5200
 你好	iexy	5200
+我是	ewus	5200
 而又	hely	5199
 穿过	arei	5198
 黄色	qhod	5198
@@ -118799,6 +118800,8 @@ use_preset_vocabulary: false
 就这样	oteg	4800
 这不是	tsus	4800
 所以说	kmak	4800
+你是	ieus	4800
+他是	icus	4800
 装饰	utnw	4796
 初试	khai	4795
 逃避	ciwi	4795
@@ -119434,6 +119437,7 @@ use_preset_vocabulary: false
 看电影	duoa	4203
 额度	gkma	4201
 就需要	otjx	4201
+她是	xcus	4200
 化疗	ahus	4197
 那次	ruzi	4196
 配乐	uoxk	4196
@@ -120242,6 +120246,7 @@ use_preset_vocabulary: false
 书法	vsvi	3600
 钻石	yqps	3600
 所有的	kqrk	3600
+它是	glus	3600
 不适	sbei	3599
 胜率	jomt	3599
 在使用	qify	3599
@@ -156841,7 +156846,6 @@ use_preset_vocabulary: false
 饱读诗书	naav	575
 二级响应	mlnm	575
 色迷心窍	owua	575
-贝克街	wxkv	575
 百分之九十	okmf	574
 避震	witk	574
 不可同日而语	seja	574
@@ -210702,8 +210706,6 @@ use_preset_vocabulary: false
 五保	owin	209
 排扣	bobn	209
 桑植	lkeh	209
-青神	aqhi	209
-首架	nskn	209
 爱玛	yosq	208
 奥尔良	heal	208
 巴别塔	dfoh	208
@@ -211580,7 +211582,6 @@ use_preset_vocabulary: false
 大溪	pdvy	206
 疾首	urns	206
 雁山	xids	206
-六枝	ileu	206
 埃博拉病毒	ofbe	205
 爱丁堡大学	ynik	205
 鹌鹑蛋	plrm	205
@@ -211846,7 +211847,6 @@ use_preset_vocabulary: false
 松石	eups	205
 金谿	wjyt	205
 唐海	mcvd	205
-弋江	iyvc	205
 安魂曲	gwnq	204
 奥妙	hwxy	204
 芭蕉	hdht	204
@@ -340707,7 +340707,6 @@ use_preset_vocabulary: false
 飽讀詩書	nddj	201
 二級響應	mgfm	201
 色迷心竅	owua	201
-貝克街	qxkv	201
 不可同日而語	sejd	201
 不滿足於	svfy	201
 產品進行	tftv	201
@@ -354385,3 +354384,4 @@ use_preset_vocabulary: false
 萌發	hzho	122
 葡萄園	hhco	122
 牽動	mtlk	122
+喬巴	ondb	122
