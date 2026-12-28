@@ -6,7 +6,7 @@
 -- 2. dz_ci (字词混输 / 纯单字)：合入本滤镜一次遍历完成，省去重复 Lua 协程开销
 -- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
 -- 4. qj_cjbcq / qj_cjrf / qj_full_keep：出简不出全 / 出简让全 / 简全共存
--- 5. qj_comp_empty / qj_comp_all / qj_comp_off：空码补全（默认，空码时浮窗自动提示下一码候选）/ 全程提示 / 提示关
+-- 5. qj_comp_off / qj_comp_empty / qj_comp_all (Ctrl+Shift+K)：补全关（默认，不显示补全候选）/ 空码补全（空码时浮窗提示下一码）/ 全程提示
 -- 6. qj_dup_all (限3重 / 不限重，Ctrl+Shift+L)：默认最多显示 3 个精准候选（空格 / ; / ' 盲选直达，不截断空码补全与反查）
 -- 7. 真死码提示：当无精准候选且无后续可补全编码时，在行内编码旁提示〔空码〕（不生成假候选，不触发误上屏）
 local M = {}
@@ -135,9 +135,9 @@ function M.func(input, env)
   local full_keep    = ctx:get_option("qj_full_keep")
   local yield_full   = ctx:get_option("qj_cjrf")
   local no_full      = ctx:get_option("qj_cjbcq") or (not full_keep and not yield_full)
-  local comp_off     = ctx:get_option("qj_comp_off")
-  local comp_all     = (not comp_off) and ctx:get_option("qj_comp_all")
-  local comp_empty   = (not comp_off) and (not comp_all)
+  local comp_empty   = ctx:get_option("qj_comp_empty")
+  local comp_all     = (not comp_empty) and ctx:get_option("qj_comp_all")
+  local comp_off     = (not comp_empty) and (not comp_all)
   local dup_limit    = (all_alpha and not ctx:get_option("qj_dup_all")) and (env.max_dup or 3) or 0
 
   local deferred = nil

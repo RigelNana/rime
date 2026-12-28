@@ -69,9 +69,9 @@ switches:
   - name: qj_jianci
     reset: 0
     states: [ 简词关, 简词开 ]
-  - options: [ qj_comp_empty, qj_comp_all, qj_comp_off ]
+  - options: [ qj_comp_off, qj_comp_empty, qj_comp_all ]
     reset: 0
-    states: [ 空码补全, 全程提示, 提示关 ]
+    states: [ 补全关, 空码补全, 全程提示 ]
   - name: qj_dup_all
     reset: 0
     states: [ 限3重, 不限重 ]
