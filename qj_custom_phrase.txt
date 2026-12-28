@@ -1,0 +1,10 @@
+# Rime table
+# coding: utf-8
+#@/db_name	qj_custom_phrase.txt
+#@/db_type	tabledb
+#
+# 青简输入法 · 个人固定置顶短语表（独立于其他方案的 custom_phrase.txt，升级码表不会被覆盖）
+# 格式：词条<Tab>编码<Tab>权重（权重越高越靠前，默认 initial_quality: 99 严格置顶于普通候选之前）
+# 示例（去掉行首 # 号并重新部署即可生效）：
+# myname@example.com	yx	100
+# 北京市海淀区中关村大街1号	dz	100

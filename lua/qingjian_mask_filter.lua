@@ -166,7 +166,8 @@ function M.func(input, env)
     local genuine = cand:get_genuine()
     local gtype = genuine.type
     local is_comp = (gtype == "completion")
-    if gtype ~= "table" and gtype ~= "user_table" and not is_comp then
+    -- 仅对主表/大词库 table 与补全执行遮罩；qj_custom_phrase (user_table) 及日期/计算器等非表候选无条件放行置顶
+    if gtype ~= "table" and not is_comp then
       yielded = yielded + 1
       yield(cand)
       goto continue

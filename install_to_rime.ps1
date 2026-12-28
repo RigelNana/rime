@@ -19,6 +19,10 @@ foreach ($old in @(
 
 # 2. 拷贝方案、码表、原生 ReverseDb 辅助词典与极速 Lua 模块
 Copy-Item (Join-Path $src "*.yaml") $dst -Force
+$cpDst = Join-Path $dst "qj_custom_phrase.txt"
+if (-not (Test-Path $cpDst)) {
+  Copy-Item (Join-Path $src "qj_custom_phrase.txt") $cpDst -Force
+}
 $dstLua = Join-Path $dst "lua"
 New-Item -ItemType Directory -Force -Path $dstLua | Out-Null
 Copy-Item (Join-Path $src "lua/*.lua") $dstLua -Force

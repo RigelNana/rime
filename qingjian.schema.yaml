@@ -78,6 +78,7 @@ engine:
     - ascii_composer
     - recognizer
     - lua_processor@*qingjian_hotkey_processor
+    - lua_processor@*qingjian_numpunct_processor
     - key_binder
     - speller
     - punctuator
@@ -92,8 +93,10 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - lua_translator@*qingjian_date_translator
     - punct_translator
     - reverse_lookup_translator
+    - table_translator@qj_custom_phrase
     - lua_translator@*qingjian_mode_translator
     - table_translator@easy_english
     - history_translator@historyDM
@@ -128,6 +131,14 @@ translator:
   enable_encoder: false
   encode_commit_history: false
   comment_format: []
+
+qj_custom_phrase:
+  dictionary: ""
+  user_dict: qj_custom_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 99
 
 # 拼音反查（与虎码/蓝三同词库、同引导键、同提示词）
 reverse_lookup:
