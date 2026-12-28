@@ -4,7 +4,7 @@
 --    - qj_cs_basic (基本区)：CJK 基本区 U+4E00..U+9FFF + core2022（约 21,500 字，含全 GBK 与基本区古籍繁简）
 --    - qj_cs_all   (全字集)：放行全部 102,389 字（直达 CJK 扩展全集）
 -- 2. dz_ci (字词混输 / 纯单字)：合入本滤镜一次遍历完成，省去重复 Lua 协程开销
--- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
+-- 3. qj_jc_off / qj_jc_keep / qj_jc_bcq (Ctrl+Shift+C)：简词关 / 简词出全 / 简词不出全（默认，抑制简词4码全码，解放四码撞车词）
 -- 4. qj_cjbcq / qj_cjrf / qj_full_keep：出简不出全 / 出简让全 / 简全共存
 -- 5. qj_comp_off / qj_comp_empty / qj_comp_all (Ctrl+Shift+K)：补全关（默认，不显示补全候选）/ 空码补全（空码时浮窗提示下一码）/ 全程提示
 -- 6. qj_dup_all (限3重 / 不限重，Ctrl+Shift+L)：默认不限重；切至限3重时最多显示 3 个精准候选（空格 / ; / ' 盲选直达，不截断空码补全与反查）
@@ -105,6 +105,20 @@ local function parse_meta(val, heming)
   return flag, (sc ~= "" and sc or nil)
 end
 
+-- 解析 qj_meta 简词项：J:c3 或 J:mingyu_c3:heming_c3
+local function parse_jc_meta(val, heming)
+  if not val or #val < 3 or val:byte(1) ~= 74 then -- 'J'
+    return nil
+  end
+  local c1, c2 = val:match("^J:([^:]*):([^:]*)$")
+  if c1 then
+    local sc = heming and c2 or c1
+    return (sc ~= "" and sc or nil)
+  end
+  local sc = val:sub(3)
+  return (sc ~= "" and sc or nil)
+end
+
 function M.init(env)
   env.meta_db = get_meta_db()
   local ok_lim, lim = pcall(function()
@@ -131,7 +145,9 @@ function M.func(input, env)
   local cs_basic = (not cs_all) and ctx:get_option("qj_cs_basic")
   local cs_core  = (not cs_all) and (not cs_basic)
   local single_only  = ctx:get_option("dz_ci")
-  local allow_jianci = ctx:get_option("qj_jianci")
+  local jc_off       = ctx:get_option("qj_jc_off")
+  local jc_bcq       = (not jc_off) and ctx:get_option("qj_jc_bcq")
+  local allow_jianci = not jc_off
   local full_keep    = ctx:get_option("qj_full_keep")
   local yield_full   = ctx:get_option("qj_cjrf")
   local no_full      = ctx:get_option("qj_cjbcq") or (not full_keep and not yield_full)
@@ -243,6 +259,12 @@ function M.func(input, env)
       end
       if eff_len <= 3 and not allow_jianci then
         goto continue
+      end
+      if jc_bcq and eff_len >= 4 and meta_db then
+        local jcode = parse_jc_meta(meta_db:lookup(text), heming)
+        if jcode and eff_len > #jcode then
+          goto continue
+        end
       end
       if not cs_all and not heming then
         if cs_core and meta_db then

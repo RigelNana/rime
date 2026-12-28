@@ -133,7 +133,7 @@ function M.func(input, env)
   local rev_big_db = nil
   local big_on = need_big_rev and ctx:get_option("qj_big") or false
   local meta_db = show_short_hint and get_meta_db() or nil
-  local allow_jianci = ctx:get_option("qj_jianci")
+  local allow_jianci = not ctx:get_option("qj_jc_off")
 
   for cand in input:iter() do
     local text = cand.text

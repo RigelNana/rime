@@ -66,9 +66,9 @@ switches:
   - options: [ qj_cjbcq, qj_cjrf, qj_full_keep ]
     reset: 0
     states: [ 出简不出全, 出简让全, 简全共存 ]
-  - name: qj_jianci
-    reset: 1
-    states: [ 简词关, 简词开 ]
+  - options: [ qj_jc_off, qj_jc_keep, qj_jc_bcq ]
+    reset: 2
+    states: [ 简词关, 简词出全, 简词不出全 ]
   - options: [ qj_comp_off, qj_comp_empty, qj_comp_all ]
     reset: 0
     states: [ 补全关, 空码补全, 全程提示 ]
@@ -171,7 +171,6 @@ key_binder:
     - { when: always, accept: "Control+Shift+D", toggle: dz_ci }
     - { when: always, accept: "Control+Shift+B", toggle: qj_big }
     - { when: composing, accept: "Control+Shift+M", toggle: qj_heming }
-    - { when: composing, accept: "Control+Shift+C", toggle: qj_jianci }
     - { when: composing, accept: "Control+Shift+L", toggle: qj_dup_all }
     - { when: has_menu, accept: Right, send: Down }
     - { when: has_menu, accept: Left, send: Up }
