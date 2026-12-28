@@ -13,7 +13,7 @@
 | **小鹤音形** | `flypy` | 四码定长、分号快符、可切四码大词库（雾凇 + 萌娘百科）、`&` 组字码打遍扩 J |
 | **虎码官方** | `tiger` | 默认纯单字，支持一键切字词混输，覆盖基本区至扩展 I（9.9 万字） |
 | **蓝三官方** | `lansanguanfang` | 蓝宝石官方字表 + 万象词频混输，基本区满覆盖，支持 8.2 万字拆分提示 |
-| **青简输入法** | `qingjian` | 612 提纯大字根音托四码定长，内置鸣玉简 / 和鸣繁双模式、10.2 万全集拆显与 20 万双优词 |
+| **青简输入法** | `qingjian` | 613 提纯大字根音托四码定长，内置鸣玉简 / 和鸣繁双模式、10.2 万全集拆显与 20 万双优词 |
 | **日本語ローマ字** | `jaroomaji` | 基于 [lazyfoxchan/rime-jaroomaji](https://github.com/lazyfoxchan/rime-jaroomaji) 的日语罗马字方案 |
 
 > 方案顺序与按键习惯在 [default.custom.yaml](default.custom.yaml) 中配置。`flypy_big`、`flypy_ext`、`flypy_yehe`、`tigress`、`qj_mingyu`、`qj_heming`、`qj_big`、`qj_meta`、`qj_cf`、`PY_c`、`core2022`、`easy_english`、`stroke` 等为内部依赖，不单独出现在方案选单中。
