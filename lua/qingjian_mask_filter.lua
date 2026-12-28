@@ -7,7 +7,8 @@
 -- 3. qj_jianci (简词关 / 简词开)：控制空三码位高频简词
 -- 4. qj_cjbcq / qj_cjrf / qj_full_keep：出简不出全 / 出简让全 / 简全共存
 -- 5. qj_comp_empty / qj_comp_all / qj_comp_off：空码补全（默认，空码时浮窗自动提示下一码候选）/ 全程提示 / 提示关
--- 6. 真死码提示：当无精准候选且无后续可补全编码时，在行内编码旁提示〔空码〕（不生成假候选，不触发误上屏）
+-- 6. qj_dup_all (限3重 / 不限重，Ctrl+Shift+L)：默认最多显示 3 个精准候选（空格 / ; / ' 盲选直达，不截断空码补全与反查）
+-- 7. 真死码提示：当无精准候选且无后续可补全编码时，在行内编码旁提示〔空码〕（不生成假候选，不触发误上屏）
 local M = {}
 
 local COMP_BUF_LIMIT = 48
@@ -106,6 +107,10 @@ end
 
 function M.init(env)
   env.meta_db = get_meta_db()
+  local ok_lim, lim = pcall(function()
+    return env.engine.schema.config:get_int("qingjian/max_dup")
+  end)
+  env.max_dup = (ok_lim and type(lim) == "number" and lim > 0) and lim or 3
 end
 
 function M.tags_match(seg, env)
@@ -133,6 +138,7 @@ function M.func(input, env)
   local comp_off     = ctx:get_option("qj_comp_off")
   local comp_all     = (not comp_off) and ctx:get_option("qj_comp_all")
   local comp_empty   = (not comp_off) and (not comp_all)
+  local dup_limit    = (all_alpha and not ctx:get_option("qj_dup_all")) and (env.max_dup or 3) or 0
 
   local deferred = nil
   local deferred_flushed = false
@@ -140,13 +146,34 @@ function M.func(input, env)
   local comp_raw_seen = 0
   local comp_flushed = false
   local yielded = 0
+  local exact_yielded = 0
+  local seen_exact = (dup_limit > 0) and {} or nil
+
+  local function emit_exact(cand)
+    if dup_limit > 0 then
+      if exact_yielded >= dup_limit then
+        return true
+      end
+      local t = cand.text
+      if seen_exact[t] then
+        return false
+      end
+      seen_exact[t] = true
+    end
+    exact_yielded = exact_yielded + 1
+    yielded = yielded + 1
+    yield(cand)
+    return dup_limit > 0 and exact_yielded >= dup_limit
+  end
 
   local function flush_deferred()
     if deferred and not deferred_flushed then
       deferred_flushed = true
       for i = 1, #deferred do
-        yielded = yielded + 1
-        yield(deferred[i])
+        if dup_limit > 0 and exact_yielded >= dup_limit then
+          break
+        end
+        emit_exact(deferred[i])
       end
     end
   end
@@ -166,10 +193,17 @@ function M.func(input, env)
     local genuine = cand:get_genuine()
     local gtype = genuine.type
     local is_comp = (gtype == "completion")
+    if not is_comp and dup_limit > 0 and exact_yielded >= dup_limit then
+      if not comp_all then
+        break
+      end
+      goto continue
+    end
     -- 仅对主表/大词库 table 与补全执行遮罩；qj_custom_phrase (user_table) 及日期/计算器等非表候选无条件放行置顶
     if gtype ~= "table" and not is_comp then
-      yielded = yielded + 1
-      yield(cand)
+      if emit_exact(cand) and not comp_all then
+        break
+      end
       goto continue
     end
 
@@ -234,8 +268,9 @@ function M.func(input, env)
           yield(cand)
         end
       else
-        yielded = yielded + 1
-        yield(cand)
+        if emit_exact(cand) and not comp_all then
+          break
+        end
       end
       goto continue
     end
@@ -282,8 +317,9 @@ function M.func(input, env)
         yield(cand)
       end
     else
-      yielded = yielded + 1
-      yield(cand)
+      if emit_exact(cand) and not comp_all then
+        break
+      end
     end
     ::continue::
   end

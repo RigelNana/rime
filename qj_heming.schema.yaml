@@ -58,6 +58,9 @@ switches:
   - options: [ qj_comp_empty, qj_comp_all, qj_comp_off ]
     reset: 0
     states: [ 空码补全, 全程提示, 提示关 ]
+  - name: qj_dup_all
+    reset: 0
+    states: [ 限3重, 不限重 ]
 
 engine:
   processors:
@@ -152,6 +155,7 @@ key_binder:
     - { when: composing, accept: "Control+j", toggle: chaifen }
     - { when: always, accept: "Control+Shift+D", toggle: dz_ci }
     - { when: composing, accept: "Control+Shift+C", toggle: qj_jianci }
+    - { when: composing, accept: "Control+Shift+L", toggle: qj_dup_all }
     - { when: has_menu, accept: Right, send: Down }
     - { when: has_menu, accept: Left, send: Up }
     - { when: always, accept: "Control+period", toggle: ascii_punct }
