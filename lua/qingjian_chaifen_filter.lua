@@ -9,6 +9,7 @@ local CACHE = {
   meta_db = nil,
   rev_mingyu = nil,
   rev_heming = nil,
+  rev_big = nil,
 }
 
 local function get_cf_db()
@@ -34,6 +35,14 @@ local function get_rev_db(heming)
     CACHE[key] = (ok and db) or false
   end
   return CACHE[key] or nil
+end
+
+local function get_rev_big_db()
+  if CACHE.rev_big == nil then
+    local ok, db = pcall(ReverseLookup, "qj_big")
+    CACHE.rev_big = (ok and db) or false
+  end
+  return CACHE.rev_big or nil
 end
 
 local function is_heming(env, ctx)
@@ -86,7 +95,8 @@ function M.tags_match(seg, env)
   local ctx = env.engine.context
   local is_rev = seg:has_tag("reverse_lookup")
   if is_rev then
-    return (env.engine.schema.schema_id == "qingjian") or ctx:get_option("chaifen")
+    local sid = env.engine.schema.schema_id
+    return sid == "qingjian" or sid == "qj_mingyu" or sid == "qj_heming" or ctx:get_option("chaifen")
   end
   local is_qj = seg:has_tag("abc")
     or seg:has_tag("qingjian")
@@ -107,9 +117,10 @@ function M.func(input, env)
   local is_rev = seg and seg:has_tag("reverse_lookup")
   local show_cf = ctx:get_option("chaifen")
   local need_dyn_rev = (sid == "qingjian") and is_rev
+  local need_big_rev = is_rev and (sid == "qingjian" or sid == "qj_mingyu" or sid == "qj_heming")
   local show_short_hint = (not show_cf) and (not is_rev) and (ctx:get_option("qj_cjrf") or ctx:get_option("qj_full_keep"))
 
-  if not need_dyn_rev and not show_cf and not show_short_hint then
+  if not need_dyn_rev and not need_big_rev and not show_cf and not show_short_hint then
     for cand in input:iter() do
       yield(cand)
     end
@@ -119,6 +130,8 @@ function M.func(input, env)
   local heming = is_heming(env, ctx)
   local cf_db = show_cf and get_cf_db() or nil
   local rev_db = need_dyn_rev and get_rev_db(heming) or nil
+  local rev_big_db = nil
+  local big_on = need_big_rev and ctx:get_option("qj_big") or false
   local meta_db = show_short_hint and get_meta_db() or nil
   local allow_jianci = ctx:get_option("qj_jianci")
 
@@ -128,7 +141,8 @@ function M.func(input, env)
     local changed = false
     local clen = utf8.len(text) or 1
 
-    -- 1. 统一总方案下的拼音反查编码
+    -- 1. 拼音反查编码（优先标准库鸣玉/和鸣；未命中多字词时自动回落查 88 万 qj_big 大词库）
+    local hit_std = false
     if need_dyn_rev and rev_db then
       local codes = rev_db:lookup(text)
       if not codes or codes == "" then
@@ -138,6 +152,7 @@ function M.func(input, env)
         end
       end
       if codes and codes ~= "" then
+        hit_std = true
         if clen >= 2 and not allow_jianci then
           local kept = {}
           for tok in codes:gmatch("%S+") do
@@ -155,6 +170,30 @@ function M.func(input, env)
           comment = " " .. codes .. " " .. comment
         end
         changed = true
+      end
+    end
+
+    if need_big_rev and clen >= 2 and not hit_std and (need_dyn_rev or comment == "") then
+      if rev_big_db == nil then
+        rev_big_db = get_rev_big_db() or false
+      end
+      if rev_big_db then
+        local bcodes = rev_big_db:lookup(text)
+        if not bcodes or bcodes == "" then
+          local genuine = cand:get_genuine()
+          if genuine and genuine.text and genuine.text ~= text then
+            bcodes = rev_big_db:lookup(genuine.text)
+          end
+        end
+        if bcodes and bcodes ~= "" then
+          local label = big_on and bcodes or (bcodes .. "〔大词库〕")
+          if comment == "" then
+            comment = " " .. label
+          else
+            comment = " " .. label .. " " .. comment
+          end
+          changed = true
+        end
       end
     end
 
