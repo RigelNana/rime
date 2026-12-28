@@ -7729,7 +7729,7 @@ use_preset_vocabulary: false
 剧	居刂|nodj|no
 剨	丰石刂|epod
 剩	乘刂|fodc|fod
-剪	䒑[青字底]刂刀|cjoh
+剪	䒑[青字底]刂刀|cjoh|cjo
 剫	广廿又刂|mglo
 剬	山而刂|dhod
 剭	尸至刂|taod
@@ -8324,7 +8324,7 @@ use_preset_vocabulary: false
 咺	口亘|nygk|nyg
 咻	口亻木|niem|nie
 咼	咼|sssh
-咽	口囗大|ncpd|ncp
+咽	口囗大|ncpd
 咾	口老|nwlk
 咿	口亻尹|niwy|niw
 哀	[享字头][衣省]|ewpg|ewp
@@ -8630,7 +8630,7 @@ use_preset_vocabulary: false
 嗬	口艹亻可|nhie|nhi
 嗭	直口匕|hnib
 嗮	口日西|nzjx
-嗯	口囗大心|ncpu
+嗯	口囗大心|ncpu|ncp
 嗰	口亻囗古|nicx
 嗱	口合手|nfis
 嗲	口父夕夕|nzff|nzf
@@ -9049,7 +9049,7 @@ use_preset_vocabulary: false
 垏	土[聿三][举字底]|ojkh|ojk
 垐	冫欠土|zuot
 垑	土夕夕|offx
-垒	厶厶厶土|mmmo|mmm|mmmo|
+垒	厶厶厶土|mmmo|mmm
 垓	土亥|obht|obh
 垔	覀土|jotx
 垕	[反字框]一口土|yrno
@@ -10094,7 +10094,7 @@ use_preset_vocabulary: false
 室	宀至|gazb|ga
 宥	宀[左字框][青字底]|gqjy
 宦	宀臣|gdcb|gdc
-宧	宀[颐字旁]|gfhb|gfh
+宧	宀[颐字旁]|gfhb|gfh|gfhb|
 宨	宀兆|gezb
 宩	宀米|gwmb
 宪	宀先|gnxb|gnx
@@ -12819,7 +12819,7 @@ use_preset_vocabulary: false
 晉	一厶厶一日|rmmz||rmmz|rmm
 晊	日至|zazr|zaz
 晋	亚日|hzry|hzr
-晌	日向|zhxr|zhx
+晌	日向|zhxr|zh
 晍	日同|zjtr
 晎	日共|zzgr
 晏	日宀女|zgxn|zgx
@@ -13195,7 +13195,7 @@ use_preset_vocabulary: false
 柁	木宀匕|egib|egi
 柂	木[卧人]也|ewcy
 柃	木令|enlm|enl
-柄	木丙|eqbm|eqb|eqbm|
+柄	木丙|eqbm|eqb
 柅	木尸匕|etib
 柆	木立|emlm
 柇	木禾|edhm
@@ -13962,7 +13962,7 @@ use_preset_vocabulary: false
 櫀	木其糸|ejhs
 櫁	木宀必虫|egom
 櫂	木羽隹|eqtz
-櫃	木匚中一貝|eqbw||eqbj|eqb
+櫃	木匚中一貝|eqbw||eqbj|
 櫄	木千黑|eyoh
 櫅	木亠丷丨刀[卬字旁]丶[乔字底]二|emfm
 櫆	木鬼斗|erld|erl
@@ -14327,7 +14327,7 @@ use_preset_vocabulary: false
 氭	气束一|rxrh
 氮	气炎|rsyq|rsy
 氯	气[录字头]氺|rjls|rjl
-氰	气青|rvqq|rvq
+氰	气青|rvqq|rv
 氱	气旦勿|rojw
 氲	气日皿|rzvm|rzv
 氳	气囗人皿|rcjv
@@ -15496,7 +15496,7 @@ use_preset_vocabulary: false
 炾	火口[见字底]|tnpe
 炿	火丿[周字框]亠|tdfm
 烀	火丿丷[于无横]|tdfo|tdf
-烁	火[乐二]小|txkx|txk
+烁	火[乐二]小|txkx|tx
 烂	火䒑二|tcme|tcm
 烃	火[经右角]工|tlcg|tlc
 烄	火交|tmjh
@@ -15637,7 +15637,7 @@ use_preset_vocabulary: false
 煋	火日生|tzos|tzo
 煌	火白王|trsw|trs
 煍	火禾火|tdth
-煎	䒑[青字底]刂灬|cjok|cjo
+煎	䒑[青字底]刂灬|cjok
 煏	火畐|tefh
 煐	火艹[见二]大|thpp
 煑	者火|pthz
@@ -16105,7 +16105,7 @@ use_preset_vocabulary: false
 猟	犭[学字头][风省][举字底]|skak
 猠	犭[见二]龷八|sppk
 猡	犭罒夕|spfx
-猢	犭古月|sxjy
+猢	犭古月|sxjy|sxj|sxjy|
 猣	犭凶八夂|sykn
 猤	犭癶天|szkt
 猥	犭田[畏字底带横]|suwh|suw
@@ -16417,7 +16417,7 @@ use_preset_vocabulary: false
 瑗	王爫[无三]又|sypl|syp
 瑘	王耳阝|sxfe
 瑙	王巛[囱字框]乂|sapw|sap
-瑚	王古月|sxjy|sxj|sxjy|
+瑚	王古月|sxjy|sx
 瑛	王艹[见二]大|shpp|shp
 瑜	王俞|szyw|szy
 瑝	王白王|srsw|srs
@@ -16617,7 +16617,7 @@ use_preset_vocabulary: false
 生	生|osph|os
 甠	日生|zosr
 甡	生生|ooss|oos|ooss|
-產	文厂生|txos||txos|tx
+產	文厂生|txos||txos|txo
 産	立丿生|mdos
 甤	豕生|uoss
 甥	生田力|oukl|ouk
@@ -18733,7 +18733,7 @@ use_preset_vocabulary: false
 絣	糹并|lmbs||gmbs|
 絤	糹西|ljxs||gjxs|
 絥	糹亻犬|lieq||gieq|
-給	糹合|lfhs||gfhs|gf
+給	糹合|lfhs||gfhs|gfh
 絧	糹同|ljts||gjts|
 絨	糹戈[左字框]|liqh||giqh|giq
 絩	糹兆|lezs||gezs|
@@ -19302,7 +19302,7 @@ use_preset_vocabulary: false
 羜	[差字头]宀丁|ggnd
 羝	[差字头]氏丶|gbvd|gbv
 羞	[差字头]丑|ghcy|ghc
-羟	[差字头][经右角]工|glcg|glc
+羟	[差字头][经右角]工|glcg|gl
 羠	[差字头][大框]弓|gpog
 羡	[美字头]冫欠|gzuq|gzu
 羢	[差字头]戈[左字框]|giqh
@@ -21496,7 +21496,7 @@ use_preset_vocabulary: false
 蠮	虫匚矢殳羽|mqrq
 蠯	广卑虫虫|mvmm
 蠰	虫[襄字头][寒字腰][衣省]|meqw
-蠱	虫虫虫皿|mmmv||mmmv|mmm
+蠱	虫虫虫皿|mmmv
 蠲	䒑八皿罒勹虫|ckvm
 蠳	虫貝貝女|mwwx||mjjx|
 蠴	虫艹罒者|mhpp
@@ -23587,7 +23587,7 @@ use_preset_vocabulary: false
 遙	[然左角]缶辶|jjiz||jjiz|jji
 遚	叟辶|hizs
 遛	[留字头]田辶|xuiz|xui
-遜	子丿糸辶|ydhi||ydhi|ydh
+遜	子丿糸辶|ydhi
 遝	罒[鳏下角]辶|pliz
 遞	[反字框]虎辶|yliz
 遟	尸辛辶|tpiz
@@ -23715,7 +23715,7 @@ use_preset_vocabulary: false
 郙	甫阝|bfef
 郚	吾阝|mfew
 郛	爫子阝|yyfe
-郜	告阝|gfeg
+郜	告阝|gfeg|gfe|gfeg|
 郝	土[亦字底无八]八阝|obkf
 郞	良阝|afel
 郟	[大框]从阝|pnfe
@@ -23743,7 +23743,7 @@ use_preset_vocabulary: false
 郵	垂阝|gfec||gfec|gfe
 郶	立口邑|mnoy
 郷	乡[即字旁]阝|bdfe
-郸	单阝|gfed|gfe|gfed|
+郸	单阝|gfed|gf
 郹	目犬阝|kefe
 郺	夕夕巛邑|ffao
 郻	目乚巛阝|kjaf
@@ -24712,7 +24712,7 @@ use_preset_vocabulary: false
 钾	钅甲|ykjj|ykj
 钿	钅田|yutj|yut
 铀	钅由|yvyj|yvy
-铁	钅丿夫|ydhf|ydh|ydhf|
+铁	钅丿夫|ydhf|ydh
 铂	钅白|yrbj|yrb
 铃	钅令|ynlj|ynl
 铄	钅[乐二]小|yxkx
@@ -25274,7 +25274,7 @@ use_preset_vocabulary: false
 雰	[雨头]分|tkfy
 雱	[雨头]方|tyfy|tyf
 雲	[雨头]云|twyy
-雳	[雨头]厂力|txkl
+雳	[雨头]厂力|txkl|txk
 雴	[雨头]立|tmly
 雵	[雨头][见二]大|tppd
 零	[雨头]令|tnly|tnl
@@ -25680,7 +25680,7 @@ use_preset_vocabulary: false
 领	令页|ncyl|nc
 颇	皮页|ecyp|ecy
 颈	[经右角]工页|lccy|lcc
-颉	吉页|rcyj|rcy
+颉	吉页|rcyj|rc
 颊	夹页|hcyj|hcy
 颋	壬廴页|hfcy
 颌	合页|fcyh|fcy
@@ -25694,7 +25694,7 @@ use_preset_vocabulary: false
 颔	今口页|wncy|wnc
 颕	匕示页|iycy
 颖	匕禾页|idcy|idc
-颗	果页|icyg
+颗	果页|icyg|icy
 题	是页|ucys|uc
 颙	禺页|jcyy|jcy
 颚	口口亏页|nnac
@@ -25703,7 +25703,7 @@ use_preset_vocabulary: false
 额	宀各页|gkcy|gkc
 颞	耳双页|xacy|xac
 颟	艹两页|hxcy
-颠	真页|icyz|icy
+颠	真页|icyz
 颡	又双木页|laec
 颢	景页|pcyj
 颣	米糸页|whcy
@@ -26212,7 +26212,7 @@ use_preset_vocabulary: false
 骚	马又丶虫|qlvm|qlv
 骛	矛攵马|mdqm|mdq
 骜	敖马|zqma
-骝	马[留字头]田|qxut|qxu
+骝	马[留字头]田|qxut|qx
 骞	宀[寒字腰]八马|gqkq
 骟	马户羽|qsqy|qsq
 骠	马票|qnpm
@@ -26740,7 +26740,7 @@ use_preset_vocabulary: false
 鲪	鱼君|rdjy|rdj
 鲫	鱼[即字旁]卩|rdge|rdg
 鲬	鱼龴[甬字底]|rlfy
-鲭	鱼青|rvqy
+鲭	鱼青|rvqy|rvq
 鲮	鱼土八夂|rokn|rok
 鲯	鱼其|rjqy|rjq
 鲰	鱼取|rkqy
