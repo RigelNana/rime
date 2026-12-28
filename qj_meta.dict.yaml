@@ -128,7 +128,7 @@ use_preset_vocabulary: false
 正	1
 高	1:eg
 手	1:is
-什	1
+什	1:ifs
 身	1:ys
 被	1:k
 它	1:gi
@@ -284,7 +284,7 @@ use_preset_vocabulary: false
 光	1:qg
 管	1:wg
 非	1:if
-德	1
+德	1:kfp
 强	1:onm
 量	1:of
 决	1:zkj
@@ -308,7 +308,7 @@ use_preset_vocabulary: false
 飞	1
 南	1:sn
 区	1:pq
-李	1
+李	1:eyz
 则	1:wod
 觉	1:kog
 交	1:mj
@@ -355,7 +355,7 @@ use_preset_vocabulary: false
 求	1:uq
 未	1:gw
 每	1
-程	1
+程	1:dns
 式	1:icg
 兵	1:bkb
 据	1:bnj
@@ -575,7 +575,7 @@ use_preset_vocabulary: false
 防	1:fyf
 列	1:dod
 讲	1:at
-破	1
+破	1:pep
 客	1:gkg
 施	1:ywc
 故	1:xdw
@@ -612,7 +612,7 @@ use_preset_vocabulary: false
 船	1:aa
 责	1:ewb
 苦	1:hxg
-章	1
+章	1:mxz
 律	1:kjk
 愿	1:ku
 围	1:cf
@@ -844,7 +844,7 @@ use_preset_vocabulary: false
 审	1:gis
 掉	1:bx
 亦	1
-沙	1
+沙	1:vys
 散	1:pjd
 欧	1:puq
 唐	1:mqn
@@ -897,7 +897,7 @@ use_preset_vocabulary: false
 抓	1:byz
 监	1:fwv
 君	1
-短	1
+短	1:rsd
 梦	1:cfx
 隐	1:fwu
 困	1:ce
@@ -1214,7 +1214,7 @@ use_preset_vocabulary: false
 操	1:bf
 诚	1:aur
 挑	1:bez
-杰	1
+杰	1:ekh
 轰	1
 盟	1:zjv
 勇	1:lfk
@@ -1317,7 +1317,7 @@ use_preset_vocabulary: false
 肩	1:sjy
 鼻	1:gub
 庆	1:mpd
-镜	1
+镜	1:yqp
 菜	1:hy
 恢	1:cq
 御	1:kwr
@@ -1412,7 +1412,7 @@ use_preset_vocabulary: false
 役	1:kls
 逼	1:eiz
 泛	1:vdm
-瑞	1
+瑞	1:sdh
 伴	1:iwb
 袁	1:onw
 翼	1:quz
@@ -1447,7 +1447,7 @@ use_preset_vocabulary: false
 播	1:bw
 零	1:tnl
 躲	1:ya
-映	1
+映	1:zpp
 灾	1:gt
 尺	1
 俗	1:iag
@@ -1727,7 +1727,7 @@ use_preset_vocabulary: false
 狱	1:sae
 揭	1:bgh
 晃	1:zqg
-怔	1
+怔	1:cyz
 猎	1
 诱	1:adb
 娜	1:xrk
@@ -1745,7 +1745,7 @@ use_preset_vocabulary: false
 辉	1:qbj
 吞	1:knk
 牲	1:vos:
-哀	1
+哀	1:ewp
 昌	1:zzr
 厌	1:xeq
 晶	1:zzz
@@ -2043,7 +2043,7 @@ use_preset_vocabulary: false
 辱	1:khc
 尿	1:tls
 莉	1:hdo
-咽	1
+咽	1:ncp
 臭	1:geq
 吻	1:njw
 疆	1:oor
@@ -2057,7 +2057,7 @@ use_preset_vocabulary: false
 骤	1:qki
 禅	1:ygd
 拾	1
-炉	1
+炉	1:tsh
 渴	1
 铃	1:ynl
 妨	1:xyf
@@ -2128,7 +2128,7 @@ use_preset_vocabulary: false
 膀	1:jbp
 钦	1:yuq
 纤	1:lyq
-厨	1
+厨	1:xsh
 撑	1:bqi
 宴	1:gzx
 锅	1:yt
@@ -2175,7 +2175,7 @@ use_preset_vocabulary: false
 颈	1:lcc
 眠	1:kzm
 喃	1:nsn
-撕	1
+撕	1:bjd
 驳	1:qww
 摊	1:blt
 朴	1:eab
@@ -2209,7 +2209,7 @@ use_preset_vocabulary: false
 畅	1:ira
 拓	1:bps
 啸	1:nqb
-抄	1
+抄	1:bys
 昭	1:zoz
 猩	1:szo
 拱	1:bzg
@@ -2726,7 +2726,7 @@ use_preset_vocabulary: false
 嗣	1:njp
 虞	1:lnk
 垃	1:oml
-妓	1
+妓	1:xmz
 勘	1:jjk
 篷	1:wne
 乍	1
@@ -2923,7 +2923,7 @@ use_preset_vocabulary: false
 毋	1:pqp
 碟	1:pke
 仕	1:its
-戎	1
+戎	1:iqh
 呻	1:nis
 啼	1:nmf
 虾	1:mlx
@@ -3043,7 +3043,7 @@ use_preset_vocabulary: false
 斟	1:jjl
 拧	1:bgn
 嗤	1:npr
-磅	1
+磅	1:pbp
 尧	1
 鳍	1:rwz
 肘	1:jhc
@@ -3075,7 +3075,7 @@ use_preset_vocabulary: false
 桨	1
 锥	1:ytz
 梗	1:eog
-蹬	1
+蹬	1:fzs
 夭	1
 俭	1:inq
 淌	1:vqs
@@ -3255,7 +3255,7 @@ use_preset_vocabulary: false
 缉	1:lnx
 狙	1:shq
 靶	1:qlb
-徊	1
+徊	1:kwh
 氯	1:rjl
 疮	1:uje
 蔚	1:hty
@@ -3346,7 +3346,7 @@ use_preset_vocabulary: false
 褂	1:kva
 溺	1:voz
 谟	1:asm
-皖	1
+皖	1:rgp
 狈	1:swb
 噩	1:ron
 糙	1:wgi
@@ -3564,7 +3564,7 @@ use_preset_vocabulary: false
 袄	1:kty
 迥	1:pni
 俟	1:imr
-躇	1
+躇	1:fhp
 墩	1:omd
 鸥	1:pqn
 痉	1:ulc
@@ -3788,7 +3788,7 @@ use_preset_vocabulary: false
 哒	1:npi
 绛	1
 冗	1:oaj
-磺	1
+磺	1:pqh
 赈	1:wkc
 瀚	1
 跤	1:fmj
@@ -3803,7 +3803,7 @@ use_preset_vocabulary: false
 谚	1:amd
 卤	1:xcw
 箍	1:wbq
-跛	1
+跛	1:fep
 筵	1:wds
 膺	1
 桢	1:exw
@@ -3937,7 +3937,7 @@ use_preset_vocabulary: false
 嗳	1:nyo
 彤	1:fma
 邙	1:rfe
-兖	1
+兖	1:tmp
 酉	1
 茗	1:hfn
 沓	1:lzr
@@ -4308,7 +4308,7 @@ use_preset_vocabulary: false
 蝌	1:mdl
 瘀	1:uyj
 觊	1:kgj
-蚪	1
+蚪	1:mld
 暹	1
 锹	1:ydt
 饴	1:npt
@@ -4589,14 +4589,14 @@ use_preset_vocabulary: false
 榘	1
 罄	1
 谝	1:asj
-仨	1
+仨	1:igs
 僖	1:itn:
 闱	1
 靓	1:vgj
 榛	1
 簦	1:wzs
 宥	1
-潢	1
+潢	1:vqh
 饯	1:ncj
 涔	1
 寮	1:gpf
@@ -4862,7 +4862,7 @@ use_preset_vocabulary: false
 螨	1:mhx
 诓	1:aqs
 晗	1:zwn
-碣	1
+碣	1:pgh
 箸	1
 翕	1:fqy
 鹌	1
@@ -5300,7 +5300,7 @@ use_preset_vocabulary: false
 笳	1:wkn
 糁	1:wmp
 芫	1:hpy
-阍	1
+阍	1:lbz
 跏	1:fkn
 鬻	1
 鳏	1:rpl
@@ -5479,7 +5479,7 @@ use_preset_vocabulary: false
 堇	1:qme
 岿	1:dfj
 栀	1:eyr
-氘	1
+氘	1:rbp
 硌	1:pkg
 箅	1:wub
 苎	1:hgr
@@ -5499,14 +5499,14 @@ use_preset_vocabulary: false
 渫	1:vke
 珐	1:siq
 瓞	1:ldh
-碓	1
+碓	1:ptz
 笊	1
 舻	1:axt
 跞	1:fxk
 跹	1:fyi
 髂	1
 鹕	1:xjq
-楮	1
+楮	1:epz
 膈	1:jsg
 郃	1
 铄	1
@@ -5526,7 +5526,7 @@ use_preset_vocabulary: false
 缒	1:lzi
 芰	1
 诎	1:ajc
-锑	1
+锑	1:yfd
 椴	1
 苄	1:hvl
 陟	1:fsk
@@ -5537,7 +5537,7 @@ use_preset_vocabulary: false
 東	1::xrh
 熘	1:txu
 锕	1
-疝	1
+疝	1:uds
 莸	1:hsa
 雠	1:tat
 鹩	1:pfz:
@@ -5680,7 +5680,7 @@ use_preset_vocabulary: false
 硗	1:pey
 肟	1:jak
 虿	1
-裥	1
+裥	1:klz
 週	1
 鲰	1
 兕	1:piw
@@ -5761,7 +5761,7 @@ use_preset_vocabulary: false
 镆	1:ysm
 呒	1:nlw
 楦	1
-畀	1
+畀	1:ubh
 痱	1
 鸶	1
 垡	1
@@ -5895,7 +5895,7 @@ use_preset_vocabulary: false
 蘼	1
 褊	1:ksj
 貔	1:kpw
-跖	1
+跖	1:fps
 辊	1:czu
 逯	1:jli
 嵝	1:dhl
@@ -6035,7 +6035,7 @@ use_preset_vocabulary: false
 殍	1:dyy
 煺	1:tdi:
 羼	1:tgg
-葜	1
+葜	1:heh
 谂	1
 镅	1:ytk
 鲷	1:rfo
@@ -6094,7 +6094,7 @@ use_preset_vocabulary: false
 戢	1:nxi
 樑	1
 檑	1:etu
-襦	1
+襦	1:kth
 歃	1
 瘌	1:uxo
 捲	1
@@ -6183,7 +6183,7 @@ use_preset_vocabulary: false
 栊	1:eul
 棰	1
 绂	1:lql
-莳	1
+莳	1:hzh
 蒹	1:hvj:
 蚺	1:mpo
 參	1
@@ -6241,7 +6241,7 @@ use_preset_vocabulary: false
 骟	1:qsq
 佾	1:ikj
 剀	1
-埒	1
+埒	1:oyh
 埸	1:ory
 攮	1:brb
 栲	1
@@ -6252,7 +6252,7 @@ use_preset_vocabulary: false
 艹	1
 荦	1:hov
 赙	1
-鲥	1
+鲥	1:rzh
 圬	1:oak
 圯	1:ocs
 塄	1
@@ -6305,7 +6305,7 @@ use_preset_vocabulary: false
 瀹	1
 猞	1:sje
 疔	1
-癀	1
+癀	1:uqh
 簋	1:wdv
 絷	1
 缌	1:luu:
@@ -7302,7 +7302,7 @@ use_preset_vocabulary: false
 堐	1:oxv
 堘	1
 堧	1:ohp
-堨	1
+堨	1:ogh
 堩	1
 堲	1:dgo
 堶	1
@@ -7455,7 +7455,7 @@ use_preset_vocabulary: false
 峣	1:dey
 峧	1:dmj
 峬	1
-峱	1
+峱	1:shd
 峿	1:dmw:
 崀	1
 崁	1
@@ -7573,7 +7573,7 @@ use_preset_vocabulary: false
 愭	1
 愽	1
 慄	1
-慆	1
+慆	1:cyh
 慇	1
 慓	1
 慜	1
@@ -7885,7 +7885,7 @@ use_preset_vocabulary: false
 沇	1
 沕	1
 沘	1:vub
-沚	1
+沚	1:vsz
 沝	1
 沢	1
 沨	1
@@ -8200,7 +8200,7 @@ use_preset_vocabulary: false
 瑳	1:sgc
 璆	1:sqj
 璈	1:sza
-璒	1
+璒	1:szs
 璘	1
 璟	1:spj
 璠	1:swu
@@ -8545,12 +8545,12 @@ use_preset_vocabulary: false
 茀	1
 茋	1:hbv
 茓	1:hax
-茝	1
+茝	1:hfh
 茢	1
 茩	1
 茽	1:hib
 荁	1:hyg
-荄	1
+荄	1:hbh
 荍	1
 荓	1
 荖	1:hwl
@@ -8626,11 +8626,11 @@ use_preset_vocabulary: false
 蘘	1:heq
 虍	1
 虒	1:ylh
-虓	1
+虓	1:ulh
 虡	1
 虤	1:llh:
 虷	1
-虸	1
+虸	1:myz
 蚃	1
 蚄	1:myf
 蚆	1:mlb
@@ -9278,7 +9278,7 @@ use_preset_vocabulary: false
 𫟹	1:yzg
 𫟼	1:ypi
 𫠊	1
-𫠜	1
+𫠜	1:ahp
 𫢸	1
 𫣊	1
 𫧯	1
@@ -10065,7 +10065,7 @@ use_preset_vocabulary: false
 樓	2::ebr
 標	2::enp
 樣	2::egv
-樹	2
+樹	2::eth
 橈	2::eoo
 橋	2::etn
 橫	2::ehm
@@ -10400,7 +10400,7 @@ use_preset_vocabulary: false
 衛	2
 補	2::kbf
 裝	2::vtu
-褲	2
+褲	2::kms
 襠	2::kqu
 襪	2::khp
 襯	2::koe

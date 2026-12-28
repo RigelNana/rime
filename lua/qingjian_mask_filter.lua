@@ -261,7 +261,7 @@ function M.func(input, env)
       if not full_keep and scode and eff_len > #scode then
         if no_full then
           goto continue
-        elseif yield_full and not is_comp and eff_len >= 4 then
+        elseif yield_full and not is_comp and eff_len >= 3 then
           if not deferred then deferred = {} end
           deferred[#deferred + 1] = cand
           goto continue

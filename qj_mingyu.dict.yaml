@@ -795,22 +795,27 @@ use_preset_vocabulary: false
 段	igl	200007791
 搜	bhs	200007671
 含	wnk	200007617
+破	pep	200007593
 怪	clo	200007505
 库	mcc	200007502
 唉	nmr	200007469
 故	xdw	200007457
 哭	nne	200007356
+抄	bys	200007354
 热	rkh	200007255
 招	boz	200007248
 乱	ejz	200007123
 调	afo	200007120
 呆	nem	200007097
+李	eyz	200007086
 踢	fry	200007074
 油	vvy	200007044
+章	mxz	200007001
 蛮	tmc	200007001
 翻	wuq	200006972
 配	uoj	200006905
 待	kns	200006848
+短	rsd	200006811
 盘	avm	200006783
 诗	ans	200006750
 弹	ogd	200006740
@@ -846,6 +851,7 @@ use_preset_vocabulary: false
 涨	voi	200005826
 梗	eog	200005783
 腰	jjx	200005728
+德	kfp	200005691
 睡	kgc	200005679
 扯	bsz	200005676
 砸	pqr	200005646
@@ -1013,6 +1019,7 @@ use_preset_vocabulary: false
 粗	whq	200003033
 架	kne	200003014
 蛇	mgi	200003012
+撕	bjd	200003009
 抗	bma	200003003
 赌	wpz	200002983
 饼	nmb	200002981
@@ -1049,6 +1056,7 @@ use_preset_vocabulary: false
 闪	ljr	200002762
 猛	syv	200002762
 摆	bpi	200002757
+磅	pbp	200002746
 喔	nta	200002746
 郭	mfe	200002742
 忘	rux	200002732
@@ -1222,6 +1230,7 @@ use_preset_vocabulary: false
 仓	jee	200001766
 透	dbi	200001763
 症	uyz	200001762
+镜	yqp	200001759
 范	hve	200001752
 仙	ids	200001748
 稿	deg	200001748
@@ -1272,6 +1281,7 @@ use_preset_vocabulary: false
 患	nbu	200001600
 兮	kxh	200001597
 松	eug	200001594
+沙	vys	200001591
 阴	fjy	200001590
 曹	uzr	200001582
 沾	vqz	200001582
@@ -1341,6 +1351,7 @@ use_preset_vocabulary: false
 扇	sqy	200001366
 华	afs	200001363
 撑	bqi	200001357
+仨	igs	200001356
 抹	bqm	200001354
 拟	bjv	200001346
 芯	hux	200001345
@@ -1410,6 +1421,7 @@ use_preset_vocabulary: false
 敌	edw	200001157
 柳	exm	200001156
 尬	djb	200001155
+程	dns	200001154
 拒	bqn	200001146
 醒	uzo	200001144
 蒋	huf	200001144
@@ -1467,6 +1479,7 @@ use_preset_vocabulary: false
 晋	hzr	200001040
 杂	uem	200001037
 猴	sik	200001037
+蹬	fzs	200001033
 汪	vsw	200001032
 桑	lae	200001029
 蒜	hyy	200001027
@@ -1523,6 +1536,7 @@ use_preset_vocabulary: false
 姬	xfh	200000945
 旗	ywj	200000944
 缝	lne	200000944
+哀	ewp	200000943
 卢	xts	200000943
 伸	iis	200000942
 丧	ffw	200000940
@@ -1600,6 +1614,7 @@ use_preset_vocabulary: false
 赋	wri	200000822
 忌	oux	200000821
 咧	ndo	200000821
+瑞	sdh	200000820
 帽	rpm	200000820
 锂	yfl	200000819
 悬	hmu	200000818
@@ -1607,6 +1622,7 @@ use_preset_vocabulary: false
 俗	iag	200000816
 吞	knk	200000813
 钛	yet	200000812
+厨	xsh	200000809
 钴	yxg	200000809
 丹	fmt	200000806
 鹰	mit	200000805
@@ -1635,6 +1651,7 @@ use_preset_vocabulary: false
 尝	uwy	200000771
 农	owp	200000770
 劫	ikl	200000769
+什	ifs	200000768
 失	dhf	200000765
 握	bta	200000763
 柜	eqn	200000763
@@ -1835,6 +1852,7 @@ use_preset_vocabulary: false
 茗	hfn	200000549
 蛙	mvg	200000548
 哩	nfl	200000547
+杰	ekh	200000546
 灶	tot	200000546
 粪	wzg	200000546
 诉	adv	200000545
@@ -1912,6 +1930,7 @@ use_preset_vocabulary: false
 碱	ppx	200000492
 咪	nwm	200000490
 酮	ujt	200000489
+炉	tsh	200000487
 寝	guj	200000487
 瑟	sso	200000486
 饶	ney	200000485
@@ -1954,6 +1973,7 @@ use_preset_vocabulary: false
 榫	etf	200000457
 妞	xhc	200000456
 坠	fjo	200000455
+咽	ncp	200000454
 糯	wth	200000454
 匈	fyx	200000453
 役	kls	200000452
@@ -1996,6 +2016,7 @@ use_preset_vocabulary: false
 搂	bhl	200000426
 黏	djl	200000424
 荆	huo	200000424
+氘	rbp	200000424
 衰	erw	200000423
 窥	ahg	200000422
 陀	fgi	200000422
@@ -2404,6 +2425,7 @@ use_preset_vocabulary: false
 瞥	qkm	200000241
 薨	hpo	200000241
 淫	vyh	200000240
+戎	iqh	200000240
 鳃	ruu	200000240
 渊	vbw	200000239
 钵	yer	200000239
@@ -2601,6 +2623,7 @@ use_preset_vocabulary: false
 售	tnk	200000178
 览	fwg	200000178
 冈	pwy	200000178
+跖	fps	200000178
 铑	ywl	200000178
 廷	hfj	200000177
 龄	anl	200000177
@@ -2636,11 +2659,13 @@ use_preset_vocabulary: false
 仕	its	200000170
 晏	zgx	200000170
 氡	rnm	200000170
+锑	yfd	200000170
 琪	sjq	200000169
 摹	sis	200000169
 玖	sov	200000169
 嗬	nhi	200000169
 俟	imr	200000169
+映	zpp	200000168
 袖	kvy	200000168
 疲	uep	200000167
 瘟	uzv	200000167
@@ -2838,6 +2863,7 @@ use_preset_vocabulary: false
 骄	qtb	200000126
 膨	jta	200000126
 糠	wmw	200000126
+皖	rgp	200000126
 嗟	ngc	200000126
 嫣	xyx	200000125
 麓	csl	200000125
@@ -2888,6 +2914,7 @@ use_preset_vocabulary: false
 猹	seo	200000117
 括	bes	200000116
 戮	qja	200000116
+妓	xmz	200000116
 鬓	dgb	200000116
 稷	duk	200000116
 聋	uxe	200000116
@@ -3198,6 +3225,7 @@ use_preset_vocabulary: false
 淬	vmn	200000078
 璟	spj	200000078
 隙	fkz	200000077
+怔	cyz	200000077
 蔚	hty	200000077
 膈	jsg	200000077
 柚	evy	200000077
@@ -3317,6 +3345,7 @@ use_preset_vocabulary: false
 聆	xnl	200000067
 贮	wgr	200000067
 嘈	nuz	200000067
+跛	fep	200000067
 玟	stw	200000067
 瓠	pal	200000067
 槎	egc	200000067
@@ -3400,11 +3429,13 @@ use_preset_vocabulary: false
 擂	btu	200000058
 敞	qdw	200000058
 恣	zuu	200000058
+疝	uds	200000058
 贻	wpt	200000058
 濑	vxo	200000058
 颉	rcy	200000058
 潞	vfk	200000058
 佚	idh	200000058
+畀	ubh	200000058
 镗	yqo	200000058
 獴	sho	200000058
 圾	oej	200000057
@@ -3444,6 +3475,7 @@ use_preset_vocabulary: false
 踞	fnj	200000054
 澈	vmm	200000054
 隽	tbn	200000054
+碓	ptz	200000054
 蚤	lvm	200000054
 貉	kkg	200000054
 蕲	hgd	200000054
@@ -3456,6 +3488,7 @@ use_preset_vocabulary: false
 呷	nkj	200000053
 髦	dtm	200000053
 婵	xgd	200000053
+兖	tmp	200000053
 铵	ygx	200000053
 栾	tem	200000053
 呔	net	200000053
@@ -3521,6 +3554,7 @@ use_preset_vocabulary: false
 燧	tcu	200000048
 筠	wof	200000048
 俦	ieh	200000048
+沚	vsz	200000048
 蛩	clm	200000048
 邬	zfe	200000048
 郇	fzf	200000048
@@ -3582,6 +3616,7 @@ use_preset_vocabulary: false
 珩	svx	200000044
 獠	spf	200000044
 觞	xwr	200000044
+莳	hzh	200000044
 氾	vee	200000044
 箐	wvq	200000044
 髡	diw	200000043
@@ -3718,6 +3753,7 @@ use_preset_vocabulary: false
 晗	zwn	200000037
 桁	evx	200000037
 芎	hog	200000037
+楮	epz	200000037
 浐	vmd	200000037
 鲀	rnt	200000037
 侉	ipa	200000036
@@ -3842,6 +3878,7 @@ use_preset_vocabulary: false
 揸	beo	200000031
 昳	zdh	200000031
 沣	vef	200000031
+襦	kth	200000031
 讵	aqn	200000031
 郐	jwf	200000031
 镆	ysm	200000031
@@ -4043,6 +4080,7 @@ use_preset_vocabulary: false
 遑	rsi	200000023
 秆	dpg	200000023
 蔺	hlt	200000023
+潢	vqh	200000023
 粕	wrb	200000023
 脘	jgp	200000023
 镳	ysk	200000023
@@ -4271,6 +4309,7 @@ use_preset_vocabulary: false
 胠	jiq	200000017
 苧	hgn	200000017
 荦	hov	200000017
+虓	ulh	200000017
 蛃	mqb	200000017
 钖	yra	200000017
 鳘	ddr	200000017
@@ -4279,6 +4318,7 @@ use_preset_vocabulary: false
 鳚	rty	200000016
 翌	qml	200000016
 琐	skw	200000016
+磺	pqh	200000016
 坍	ofm	200000016
 蜗	mtg	200000016
 袅	quy	200000016
@@ -4425,6 +4465,7 @@ use_preset_vocabulary: false
 煋	tzo	200000013
 瘕	utm	200000013
 硖	phj	200000013
+茝	hfh	200000013
 谝	asj	200000013
 铚	yaz	200000013
 莠	hdb	200000012
@@ -4502,6 +4543,7 @@ use_preset_vocabulary: false
 邋	acw	200000011
 柞	evz	200000011
 玷	sqz	200000011
+碣	pgh	200000011
 秣	dqm	200000011
 眺	kez	200000011
 漪	vsb	200000011
@@ -4589,6 +4631,7 @@ use_preset_vocabulary: false
 鳜	rxc	200000010
 庥	mie	200000010
 荪	hyk	200000010
+埒	oyh	200000010
 峒	djt	200000010
 侔	imv	200000010
 勔	dkl	200000010
@@ -4622,6 +4665,7 @@ use_preset_vocabulary: false
 跂	fmz	200000010
 轪	cpd	200000010
 镛	ymq	200000010
+阍	lbz	200000010
 骝	qxu	200000010
 麈	soz	200000010
 璬	sry	200000009
@@ -4632,6 +4676,7 @@ use_preset_vocabulary: false
 圳	obc	200000009
 寞	gsm	200000009
 诅	ahq	200000009
+徊	kwh	200000009
 餮	dja	200000009
 惘	cpc	200000009
 喋	nke	200000009
@@ -4756,6 +4801,7 @@ use_preset_vocabulary: false
 罟	pxg	200000008
 芃	hlf	200000008
 蓠	hql	200000008
+裥	klz	200000008
 躐	fac	200000008
 霅	tdy	200000008
 鲐	rpt	200000008
@@ -5117,6 +5163,7 @@ use_preset_vocabulary: false
 屃	twb	200000004
 崒	dmn	200000004
 嵚	dyu	200000004
+慆	cyh	200000004
 戣	zki	200000004
 搒	bbp	200000004
 斶	dpf	200000004
@@ -5201,6 +5248,7 @@ use_preset_vocabulary: false
 瞠	kqo	200000003
 猕	sof	200000003
 婺	mdx	200000003
+蚪	mld	200000003
 蝌	mdl	200000003
 喹	npv	200000003
 聱	zxe	200000003
@@ -5241,6 +5289,7 @@ use_preset_vocabulary: false
 皲	oce	200000003
 腠	jok	200000003
 阋	lhp	200000003
+鲥	rzh	200000003
 蕻	hnz	200000003
 伭	imt	200000003
 佁	ipt	200000003
@@ -5295,6 +5344,7 @@ use_preset_vocabulary: false
 绗	lvx	200000003
 罶	pxu	200000003
 耔	nyz	200000003
+荄	hbh	200000003
 萚	hbl	200000003
 蒉	hbr	200000003
 蝲	mxo	200000003
@@ -5363,6 +5413,7 @@ use_preset_vocabulary: false
 跹	fyi	200000002
 褊	ksj	200000002
 蝤	mfu	200000002
+癀	uqh	200000002
 旰	zpg	200000002
 莴	htg	200000002
 暌	zzk	200000002
@@ -5471,6 +5522,7 @@ use_preset_vocabulary: false
 鹟	uqq	200000002
 鼫	hqp	200000002
 琈	syy	200000001
+躇	fhp	200000001
 浛	vwn	200000001
 垺	oyy	200000001
 埆	oxj	200000001
@@ -5623,6 +5675,7 @@ use_preset_vocabulary: false
 珦	shx	200000001
 瑑	spu	200000001
 瑔	srl	200000001
+璒	szs	200000001
 璥	sht	200000001
 璱	sss	200000001
 璲	scu	200000001
@@ -5648,6 +5701,7 @@ use_preset_vocabulary: false
 莿	hep	200000001
 蒗	hva	200000001
 虤	llh	200000001
+虸	myz	200000001
 蚄	myf	200000001
 蜾	mig	200000001
 螣	jhm	200000001
@@ -5828,6 +5882,7 @@ use_preset_vocabulary: false
 埪	oac	200000000
 埫	oqs	200000000
 堐	oxv	200000000
+堨	ogh	200000000
 塆	oto	200000000
 塝	obp	200000000
 塥	osg	200000000
@@ -5843,6 +5898,7 @@ use_preset_vocabulary: false
 岜	dlb	200000000
 峂	dnm	200000000
 峘	dyg	200000000
+峱	shd	200000000
 峿	dmw	200000000
 崡	drl	200000000
 嵅	dpx	200000000
@@ -5967,6 +6023,7 @@ use_preset_vocabulary: false
 萳	hsn	200000000
 葎	hkj	200000000
 葖	hae	200000000
+葜	heh	200000000
 蓇	hng	200000000
 薢	hxh	200000000
 薷	hth	200000000
@@ -6069,6 +6126,7 @@ use_preset_vocabulary: false
 𫟦	ccu	200000000
 𫟹	yzg	200000000
 𫟼	ypi	200000000
+𫠜	ahp	200000000
 𫭢	oll	200000000
 𫭼	oho	200000000
 𫰛	xlc	200000000
