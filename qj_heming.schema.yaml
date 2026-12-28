@@ -59,7 +59,7 @@ switches:
     reset: 0
     states: [ 补全关, 空码补全, 全程提示 ]
   - name: qj_dup_all
-    reset: 0
+    reset: 1
     states: [ 限3重, 不限重 ]
 
 engine:
