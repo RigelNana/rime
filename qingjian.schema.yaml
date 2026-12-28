@@ -67,7 +67,7 @@ switches:
     reset: 0
     states: [ 出简不出全, 出简让全, 简全共存 ]
   - name: qj_jianci
-    reset: 0
+    reset: 1
     states: [ 简词关, 简词开 ]
   - options: [ qj_comp_off, qj_comp_empty, qj_comp_all ]
     reset: 0
