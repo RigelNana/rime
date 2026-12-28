@@ -147,6 +147,7 @@ function M.func(input, env)
   local comp_flushed = false
   local yielded = 0
   local exact_yielded = 0
+  local has_future = false
   local seen_exact = (dup_limit > 0) and {} or nil
 
   local function emit_exact(cand)
@@ -220,7 +221,11 @@ function M.func(input, env)
     local eff_len = seg_len
     if is_comp then
       flush_deferred()
-      if comp_off or (comp_empty and yielded > 0 and not comp_buf) then
+      if comp_off then
+        if yielded > 0 or has_future or comp_raw_seen >= 32 then
+          break
+        end
+      elseif comp_empty and yielded > 0 and not comp_buf then
         break
       end
       comp_raw_seen = comp_raw_seen + 1
@@ -259,6 +264,10 @@ function M.func(input, env)
         end
       end
       if is_comp then
+        if comp_off then
+          has_future = true
+          break
+        end
         if not comp_flushed then
           if not comp_buf then comp_buf = {} end
           comp_buf[#comp_buf + 1] = cand
@@ -308,6 +317,10 @@ function M.func(input, env)
     end
 
     if is_comp then
+      if comp_off then
+        has_future = true
+        break
+      end
       if not comp_flushed then
         if not comp_buf then comp_buf = {} end
         comp_buf[#comp_buf + 1] = cand
@@ -327,11 +340,11 @@ function M.func(input, env)
   flush_deferred()
   flush_comp_buf()
 
-  -- 3. 真死码行内提示：无精准候选且无下一码补全时提示〔空码〕，有候选时立即清除
+  -- 3. 真死码行内提示：无精准候选且无后续有效补全时才提示〔空码〕（正常3码前缀不误闪），有候选时立即清除
   if all_alpha then
     local seg = ctx.composition:back()
     if seg and seg:has_tag("abc") and not seg:has_tag("reverse_lookup") then
-      if yielded == 0 then
+      if yielded == 0 and not has_future then
         seg.prompt = "〔空码〕"
       elseif seg.prompt == "〔空码〕" then
         seg.prompt = ""
