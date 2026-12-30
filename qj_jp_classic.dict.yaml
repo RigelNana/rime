@@ -1,0 +1,191 @@
+# Rime dictionary
+# encoding: utf-8
+# 青简日语 · 古典文語・歴史的仮名遣い・異体字人名 增补词库
+---
+name: qj_jp_classic
+version: "2.0.0"
+sort: by_weight
+use_preset_vocabulary: false
+...
+ゐ	wyi	72000
+ゐ	wi	55000
+ゑ	wye	72000
+ゑ	we	55000
+ヰ	WYI	72000
+ヱ	WYE	72000
+給ふ	ta ma hu	70000
+給ひ	ta ma hi	70000
+給へ	ta ma he	70000
+給は	ta ma ha	70000
+給ひけり	ta ma hi ke ri	69000
+給ひて	ta ma hi te	69000
+給ふべし	ta ma hu be si	68000
+候ふ	so u ro u	69500
+候ふ	sa bu ra hu	68000
+候ひ	so u ra hi	68000
+候へ	so u ra he	68000
+侍り	ha be ri	70000
+侍る	ha be ru	69500
+侍れ	ha be re	69000
+宣ふ	no ta ma hu	69500
+宣ひ	no ta ma hi	69000
+仰す	o ho su	68000
+仰せ	o ho se	68000
+思ふ	o mo hu	70500
+思ひ	o mo hi	70500
+思へ	o mo he	70000
+思は	o mo ha	69500
+思ひけり	o mo hi ke ri	69000
+思ほゆ	o mo ho yu	68500
+言ふ	i hu	70500
+云ふ	i hu	70000
+曰く	i ha ku	69500
+曰く	i wa ku	69500
+言ひ	i hi	69500
+言へ	i he	69000
+問ふ	to hu	69500
+問ひ	to hi	69500
+答ふ	ko ta hu	69000
+願ふ	ne ga hu	69000
+笑ふ	wa ra hu	69000
+笑む	wye mu	68500
+ゑむ	wye mu	68000
+酔ふ	wye hu	68500
+参る	ma wyi ru	69500
+まゐる	ma wyi ru	69000
+居る	wyi ru	69500
+ゐる	wyi ru	69000
+用ゐる	mo ti wyi ru	69000
+率ゐる	hi ki wyi ru	69000
+植ゑる	u wye ru	68500
+据ゑる	su wye ru	68500
+故	yu wye	69500
+ゆゑ	yu wye	69500
+故に	yu wye ni	70000
+ゆゑに	yu wye ni	69500
+をかし	wo ka si	70500
+をかしく	wo ka si ku	69500
+をかしき	wo ka si ki	69500
+あはれ	a ha re	70500
+哀れ	a ha re	69500
+あはれなり	a ha re na ri	69500
+いみじ	i mi zi	70000
+いみじく	i mi zi ku	69500
+いみじき	i mi zi ki	69500
+いと	i to	70000
+いとをかし	i to wo ka si	69500
+いとあはれ	i to a ha re	69500
+なむ	na mu	69500
+こそ	ko so	70000
+やは	ya ha	69500
+かは	ka ha	69500
+けり	ke ri	70500
+ける	ke ru	70000
+けれ	ke re	70000
+べし	be si	70500
+べき	be ki	70500
+べく	be ku	70000
+べけれ	be ke re	69500
+まじ	ma zi	70000
+まじき	ma zi ki	69500
+まじく	ma zi ku	69500
+らむ	ra mu	70000
+けむ	ke mu	70000
+まし	ma si	69500
+まほし	ma ho si	69500
+ごとし	go to si	70000
+ごとき	go to ki	69500
+ごとく	go to ku	69500
+如し	go to si	69500
+如き	go to ki	69500
+如く	go to ku	69500
+なりけり	na ri ke ri	69500
+たりけり	ta ri ke ri	69000
+にけり	ni ke ri	69500
+てけり	te ke ri	69500
+ざりけり	za ri ke ri	69000
+ぬべし	nu be si	69000
+つべし	tu be si	69000
+なれども	na re do mo	69000
+けれども	ke re do mo	69000
+ばや	ba ya	69000
+ものから	mo no ka ra	69000
+ものを	mo no wo	69500
+ものの	mo no no	69500
+つつ	tu tu	69500
+しかば	si ka ba	69000
+しかども	si ka do mo	69000
+しかり	si ka ri	69500
+然り	si ka ri	69500
+然れば	si ka re ba	69500
+然れども	si ka re do mo	69500
+蓋し	ke da si	69500
+抑も	so mo so mo	69000
+抑	so mo so mo	68500
+即ち	su na ha ti	69500
+則ち	su na ha ti	69000
+乃ち	su na ha ti	68500
+遂に	tu hi ni	69500
+終に	tu hi ni	69500
+猶	na ho	69000
+尚	na ho	69000
+尚ほ	na ho	68500
+須く	su be ka ra ku	69000
+宜しく	yo ro si ku	69000
+豈	a ni	69500
+況や	i ha nn ya	69000
+況んや	i ha nn ya	69000
+未だ	i ma da	69500
+曾て	ka tu te	69500
+嘗て	ka tu te	69500
+既に	su de ni	69500
+凡そ	o ho yo so	69000
+苟も	i ya si ku mo	69000
+縦令	ta to hi	68500
+仮令	ta to hi	68500
+若し	mo si	69000
+若しくは	mo si ku ha	69000
+或いは	a ru hi ha	69000
+或は	a ru ha	69000
+且つ	ka tu	69500
+又	ma ta	69500
+亦	ma ta	69000
+復た	ma ta	68500
+寧ろ	mu si ro	69500
+却って	ka he xtu te	69000
+反って	ka he xtu te	68500
+只	ta da	69000
+唯	ta da	69000
+但し	ta da si	69000
+惟ふに	o mo hu ni	69000
+以て	mo xtu te	69500
+於て	o hi te	69500
+於いて	o hi te	69000
+就いて	tu hi te	69000
+依って	yo xtu te	69000
+因って	yo xtu te	68500
+仍て	yo xtu te	68500
+為	ta me	69000
+為に	ta me ni	69500
+山﨑	ya ma za ki	69000
+宮﨑	mi ya za ki	69000
+髙橋	ta ka ha si	69000
+渡邊	wa ta na be	69000
+渡邉	wa ta na be	68500
+齋藤	sa i to u	69000
+齊藤	sa i to u	68500
+澤田	sa wa da	68500
+廣瀬	hi ro se	68500
+舊字體	kyu u zi ta i	68500
+旧字体	kyu u zi ta i	69500
+歴史的仮名遣い	re ki si te ki ka na du ka i	69500
+萬葉集	ma nn yo u syu u	69500
+源氏物語	ge nn zi mo no ga ta ri	69500
+枕草子	ma ku ra no so u si	69500
+徒然草	tu re du re gu sa	69500
+平家物語	he i ke mo no ga ta ri	69500
+古今和歌集	ko ki nn wa ka syu u	69500
+新古今和歌集	si nn ko ki nn wa ka syu u	69500
+方丈記	ho u zyo u ki	69500
+竹取物語	ta ke to ri mo no ga ta ri	69500
+伊勢物語	i se mo no ga ta ri	69500

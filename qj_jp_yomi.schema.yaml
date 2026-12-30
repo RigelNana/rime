@@ -1,0 +1,8 @@
+# Rime schema (青简日语读音反查表 · 伪方案 · 勿直接选用)
+# encoding: utf-8
+schema:
+  schema_id: qj_jp_yomi
+  name: "青简日语读音表·勿用"
+translator:
+  dictionary: qj_jp_yomi
+  enable_user_dict: false

@@ -1,6 +1,8 @@
 patch:
   schema_list:
     - {schema: qingjian}
+    - {schema: qingjian_jp}
+    - {schema: qingjian_naginata}
     - {schema: flypy}
     - {schema: tiger}
     - {schema: lansanguanfang}
